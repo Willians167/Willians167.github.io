@@ -69,7 +69,8 @@ export function iniciarAtendimento() {
         achar('#fecho').hidden = !lista.length;
         achar('#peso').textContent = quilos(kg);
         achar('#frete').textContent = entrega ? reais(custo) : 'Grátis';
-        achar('#total').textContent = reais(soma(lista) + custo);
+        achar('#total').textContent = achar('#atalho-total').textContent = reais(soma(lista) + custo);
+        achar('#atalho-itens').textContent = lista.length === 1 ? '1 item' : `${lista.length} itens`;
         achar('#km-linha').hidden = !entrega;
         achar('#transporte').textContent = entrega ? vezes > 1 ? `Passa de 4 t: são ${vezes} viagens do caminhão.` : 'Cabe em uma viagem do caminhão de 4 t.' : kg > 600 ? `São ${quilos(kg)}. Picape comum leva cerca de 600 kg: venha em ${Math.ceil(kg / 600)} vezes ou peça entrega.` : 'Separamos em até duas horas. Traga o número do pedido.';
         achar('#validade').textContent = `Preço garantido até ${vence.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`;

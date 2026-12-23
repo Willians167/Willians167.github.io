@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-    <link rel="stylesheet" href="/construcao/pagina.css?v=zvzwup343q" />
-    <script type="module" src="/js/construcao.js?v=8wde8le6av"></script></head>
+    <link rel="stylesheet" href="/construcao/pagina.css?v=fjzgoj253q" />
+    <script type="module" src="/js/construcao.js?v=6wjgw6gume"></script></head>
 <body>
 
 
@@ -47,6 +47,8 @@
                 <fieldset class="vaos"><legend class="oculto">Setor</legend><label><input type="radio" name="setor" value="basico" checked /><img src="/construcao/setor-basico.webp" alt width="610" height="1000" loading="lazy" /><span>B&#xE1;sicos</span></label><label><input type="radio" name="setor" value="tintas" /><img src="/construcao/setor-tintas.webp" alt width="610" height="1000" loading="lazy" /><span>Tintas</span></label><label><input type="radio" name="setor" value="ferramentas" /><img src="/construcao/setor-ferramentas.webp" alt width="610" height="1000" loading="lazy" /><span>Ferramentas</span></label><label><input type="radio" name="setor" value="acabamento" /><img src="/construcao/setor-acabamento.webp" alt width="610" height="1000" loading="lazy" /><span>Acabamento</span></label></fieldset>
                 <ul id="produtos"></ul></section></div>
 
+        <a class="atalho" href="#pedido"><span id="atalho-itens"></span><b id="atalho-total"></b><span class="ver">Ver lista</span></a>
+
         <aside id="pedido" aria-labelledby="titulo-pedido"><div id="montar"><h2 id="titulo-pedido" tabindex="-1">Lista de material</h2>
                 <ul id="lista"></ul>
                 <p id="vazio" hidden>Nada na lista. Meça a parede ou escolha em um setor.</p>
@@ -61,15 +63,32 @@
 
     <section id="deposito" aria-labelledby="titulo-deposito"><header><h2 id="titulo-deposito">Atrás do balcão</h2><p>O que a equipe vê: separar, resolver o que faltou e carregar na ordem certa.</p></header>
         <p id="aviso-deposito" role="status"></p>
+        <fieldset class="abas"><legend class="oculto">Parte do depósito</legend>
+            <label><input type="radio" name="mesa" value="separar" checked><span>Separar</span></label><label><input type="radio" name="mesa" value="caminhao"><span>Caminhão</span></label><label><input type="radio" name="mesa" value="precos"><span>Orçamentos</span></label></fieldset>
         <div class="bancada"><div class="separacao"><h3>Separar</h3><div id="fila" role="group" aria-label="Pedidos"></div><div id="separar"></div></div>
             <div class="expedicao"><h3>Caminhão das 13h</h3>
                 <div id="caminhao" aria-hidden="true"><img src="/construcao/caminhao.webp" alt width="1536" height="640" loading="lazy"><div id="carroceria"></div></div>
                 <p id="balanca" role="status"></p>
                 <ol id="paradas" aria-label="Ordem de entrega"></ol>
                 <p id="ordem"></p>
-                <div id="depois" hidden><h4>Segunda viagem</h4><ul id="segunda"></ul></div>
-                <h3>Orçamentos vencendo</h3>
-                <ul id="orcamentos"></ul></div></div></section>
+                <div id="depois" hidden><h4>Segunda viagem</h4><ul id="segunda"></ul></div></div>
+            <div class="precos"><h3>Orçamentos vencendo</h3><ul id="orcamentos"></ul></div></div></section>
 
     <footer><p>Loja, preços, estoque e endereços são de demonstração. Nada é enviado nem cobrado. O consumo é uma estimativa por índices usuais de obra e não substitui o cálculo do responsável pela obra.</p>
-        <p><a id="repetir" href="#cena">Entrar de novo na loja</a><a href="/">Ver outros exemplos</a></p></footer></main></body></html>
+        <p><a id="repetir" href="#cena">Entrar de novo na loja</a><a href="/">Ver outros exemplos</a></p></footer>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="/passagem/passagem.css?v=gpyns43ft2" />
+<section class="passagem" id="skills" aria-labelledby="titulo-passagem" style="--chao:#0d162b"><div class="quadro"><picture class="linhas-de"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/construcao-topo-linhas.webp" width="780" height="1688" />
+        <img src="/passagem/construcao-linhas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
+        <picture class="linhas-para"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/musica-base-linhas.webp" width="780" height="1688" />
+        <img src="/passagem/musica-linhas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
+        <div class="veu"></div>
+        <picture class="cor-de"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/construcao-topo.webp" width="780" height="1688" />
+        <img src="/passagem/construcao.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
+        <picture class="cor-para"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/musica-base.webp" width="780" height="1688" />
+        <img src="/passagem/musica.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
+        <div class="dizer"><h2 id="titulo-passagem">O que faz esta loja funcionar</h2>
+            <p>Sou Willians Costa, desenvolvedor .NET full stack. Esta p&#xE1;gina &#xE9; a vitrine. Por tr&#xE1;s, eu construo o sistema completo.</p>
+            <dl><div><dt>Nesta p&#xE1;gina</dt><dd>Blazor, C#, TypeScript, WebGL</dd></div><div><dt>Para receber o pedido</dt><dd>ASP.NET Core, REST APIs</dd></div><div><dt>Para guardar estoque e pre&#xE7;o</dt><dd>SQL Server, EF Core, Dapper</dd></div><div><dt>Para publicar e crescer</dt><dd>Docker, AWS, microsservi&#xE7;os</dd></div></dl>
+            <a href="/exemplos/musica">Entrar na escola de m&#xFA;sica</a></div></div></section>
+<script type="module" src="/js/passagem.js?v=cmx39tf5x7"></script></main></body></html>

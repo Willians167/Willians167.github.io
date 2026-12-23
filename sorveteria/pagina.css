@@ -99,7 +99,38 @@ html:not(.js) :is(.pedido,.lado,.filtros){display:none}
 .elo{color:inherit;padding:12px 0;font-weight:700;text-underline-offset:5px}.elo:hover{color:var(--manga)}
 @media (max-aspect-ratio:9/10){.t{top:10.5%;--meio:0px;width:auto;right:20px}.t.fim{top:34%}.t p{margin-top:8px}.t .botao{margin-top:16px}}
 @media (max-width:1000px){.dentro{grid-template-columns:minmax(0,1fr)}.loja :is(.pedido,.fila,.rodape){grid-area:auto/1}.dentro{grid-template-rows:none}.balcao{margin-right:calc(-1*var(--margem));border-radius:0}.rodape{order:1}.mostra{height:min(440px,90vw)}.loja:not(.no-balcao) .resumo{display:flex}.comanda{scroll-margin-top:20px}}
-@media (max-width:640px){.balcao{overflow-x:auto;scrollbar-width:none}.cubas{width:235vw}.arraste{display:inline}.plaquinha strong{font-size:1.15rem}}
+/* celular: o sorvete fica parado à esquerda e cresce enquanto os sabores passam à direita */
+@media (max-width:640px){
+  .loja{padding-top:44px}
+  .loja .dentro{grid-template-columns:36vw minmax(0,1fr);gap:0 16px}
+  .loja .dentro>*{grid-column:1/-1}
+  .loja:not(.no-balcao) .pedido,.loja .ajustes{display:contents}
+  .loja :is(.formatos,.filtros,.coberturas,.alergia,.comanda,.dica,.rodape){grid-column:1/-1}
+  .placa{gap:16px}.placa h2{font-size:min(2.5rem,9.9vw)}.placa p{margin-top:6px}
+  .lado legend{position:absolute;clip-path:inset(50%)}
+  .lado,.formatos{display:flex;width:100%}.loja :is(.lado,.formatos) label{flex:1;margin:0}
+  .loja :is(.lado,.formatos) label span{padding:12px 4px;border-width:2px 1px;border-radius:0;text-align:center;white-space:nowrap;font-size:1rem}
+  .loja :is(.lado,.formatos) label:nth-of-type(1) span{border-left-width:2px;border-radius:12px 0 0 12px}.loja :is(.lado,.formatos) label:last-of-type span{border-right-width:2px;border-radius:0 12px 12px 0}
+  .formatos{flex-wrap:wrap;order:1;margin-top:28px}.formatos legend{float:left;width:100%}
+  .dica{order:2;margin:24px 0 12px;font-size:1.05rem}
+  .loja .mostra{order:3;grid-column:1;align-self:stretch;height:auto;place-items:start center}.mostra .montado{position:sticky;top:12svh}
+  .montado.casquinha{width:36vw;height:auto}.montado.pote{width:36vw}.rotulo{font-size:.9rem;white-space:nowrap}
+  .loja .balcao{order:4;margin:0;overflow:visible}
+  .loja:not(.no-balcao) .balcao{grid-column:2}
+  .cubas{display:grid;gap:10px;aspect-ratio:auto;background:none}.no-balcao .cubas{grid-template-columns:1fr 1fr}
+  .cubas li{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;display:grid;align-items:end;min-height:min-content;aspect-ratio:1.9;overflow:hidden;border-radius:14px;background:url(balcao/cena.webp) var(--x) var(--y)/var(--z) auto}
+  .cubas img{inset:auto;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih)}
+  .cuba{clip-path:none!important;border-radius:14px}
+  .plaquinha{position:relative;left:auto;bottom:auto;margin:22px 8px 8px;translate:none;max-width:calc(100% - 16px);padding:5px 10px 6px;text-align:left;border-radius:8px;box-shadow:none}.plaquinha strong{font-size:1.15rem}
+  .vezes{position:absolute;top:auto;right:-46px;bottom:4px}
+  .cubas li:has(:focus-visible){outline:3px solid var(--creme);outline-offset:2px}
+  .coberturas{order:5;margin-top:28px}.filtros{order:6;margin-top:18px}.alergia{order:7;margin-top:10px}
+  .coberturas,.filtros{display:flex;flex-wrap:wrap;gap:8px}.coberturas legend,.filtros legend{float:left;width:100%}.loja :is(.coberturas,.filtros) label{margin:0}.loja :is(.coberturas,.filtros) label span{padding:12px 14px;font-size:1rem}
+  .loja .resumo{order:8;grid-column:1/-1;margin-top:24px}
+  .comanda{order:9;margin-top:20px}.comanda .botao{width:100%}
+  .rodape{order:10;margin-top:32px}.fila{margin-top:28px}
+  .loja .fila{order:5}.no-balcao .dica{margin:20px 0 12px}
+}
 .pular{display:none}
 @media (pointer:coarse){.js .t:first-of-type{opacity:1}#cena{height:640vh}.discreto{min-height:44px}.pular{min-height:44px}
   .topo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}.pular{display:block;grid-area:1/2/3;padding:12px 0;color:inherit;font-weight:700;text-underline-offset:4px}.t{top:12.5%}.t:not(.sabor,.fim) :is(h1,h2){font-size:min(2.6rem,10.5vw)}}

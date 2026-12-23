@@ -1,0 +1,49 @@
+/* As três emendas andam com a rolagem: --a separa a cena em cor das linhas, --b e --c trazem a próxima. Sem movimento, ficam no lugar final. */
+.passagem{--a:27%;--b:64%;--c:82%;--ve:1;--sobra:calc(100lvh - 100svh);--papel:#fff6df;position:relative;background:var(--chao);color:var(--papel);font:500 1.125rem/1.4 "Albert Sans",system-ui,sans-serif}
+.passagem.anima{height:250vh}
+.passagem .quadro{position:sticky;top:0;height:100vh;height:100lvh;min-height:320px;overflow:hidden}
+.passagem :is(picture,.veu){position:absolute;inset:0}
+.passagem img{display:block;width:100%;height:100%;object-fit:cover}
+.passagem .cor-de{clip-path:polygon(0 0,var(--a) 0,calc(var(--a) - 6%) 100%,0 100%)}
+.passagem .linhas-para{clip-path:polygon(var(--b) 0,106% 0,106% 100%,calc(var(--b) - 6%) 100%)}
+.passagem .cor-para{clip-path:polygon(var(--c) 0,106% 0,106% 100%,calc(var(--c) - 6%) 100%)}
+.passagem.anima :is(.cor-de,.linhas-para,.cor-para){will-change:clip-path}
+.passagem .veu{opacity:var(--ve);background:linear-gradient(96deg,transparent 22%,color-mix(in srgb,var(--chao) 74%,transparent) 31%,color-mix(in srgb,var(--chao) 82%,transparent) 55%,transparent 73%)}
+.passagem .dizer{position:absolute;left:29%;top:50%;translate:0 -50%;width:min(48%,760px)}
+.passagem h2{font:400 min(3.6vw,6.6vh)/1.05 "Dela Gothic One",Impact,sans-serif;letter-spacing:0;text-transform:none;text-wrap:balance;max-width:14em}
+.passagem p{margin:1.8vh 0 3.6vh;max-width:38ch;font-size:clamp(1.05rem,2.3vh,1.35rem);text-wrap:pretty}
+.passagem dl{display:grid;gap:min(22px,2.3vh)}
+.passagem dl div{display:block;padding:0}
+.passagem dt{color:#ffc531;font-size:clamp(1rem,2vh,1.125rem);font-weight:700}
+.passagem dd{margin:2px 0 0;font:400 min(1.95vw,3.5vh)/1.18 "Dela Gothic One",Impact,sans-serif;text-align:left}
+.passagem a{display:inline-block;margin-top:4vh;padding:15px 24px;border-radius:6px;background:var(--papel);color:#1f1433;font-size:1.0625rem;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .2s}
+.passagem a:hover{background:#ffc531}
+.passagem a:active{transform:translateY(1px)}
+.passagem a:focus-visible{outline:3px solid #ffc531;outline-offset:4px}
+.passagem.anima :is(h2,p,dl div,a){opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.passagem.anima .veio{opacity:1;transform:none}
+@media (max-aspect-ratio:1/1){
+  .passagem{--a:21%;--b:76%;--c:87%}
+  .passagem.anima{height:210vh}
+  .passagem .cor-de{clip-path:polygon(0 0,100% 0,100% calc(var(--a) - 6%),0 var(--a))}
+  .passagem .linhas-para{clip-path:polygon(0 var(--b),100% calc(var(--b) - 6%),100% 106%,0 106%)}
+  .passagem .cor-para{clip-path:polygon(0 var(--c),100% calc(var(--c) - 6%),100% 106%,0 106%)}
+  .passagem .veu{background:linear-gradient(transparent 15%,color-mix(in srgb,var(--chao) 80%,transparent) 25%,color-mix(in srgb,var(--chao) 84%,transparent) 68%,transparent 84%)}
+  .passagem .dizer{left:max(20px,8vw);right:max(20px,8vw);top:22.5%;translate:none;width:auto}
+  .passagem h2{font-size:min(8.6vw,4.1svh)}
+  .passagem p{margin:1.1svh 0 2svh;font-size:clamp(1rem,2.05svh,1.4rem);line-height:1.32}
+  .passagem dl{gap:1.4svh}
+  .passagem dt{font-size:clamp(1rem,1.95svh,1.3rem);line-height:1.25}
+  .passagem dd{font-size:min(5.1vw,2.5svh);margin-top:1px}
+  .passagem a{margin-top:2.2svh;padding:13px 20px}
+}
+@media (max-width:480px){.passagem .dizer{left:20px;right:16px}}
+/* celular deitado */
+@media (min-aspect-ratio:1/1) and (max-height:500px){
+  .passagem{--a:25%;--b:82%;--c:91%}
+  .passagem .veu{background:linear-gradient(96deg,transparent 20%,color-mix(in srgb,var(--chao) 82%,transparent) 28%,color-mix(in srgb,var(--chao) 82%,transparent) 76%,transparent 86%)}
+  .passagem .dizer{top:calc(50% - var(--sobra)/2);left:28%;width:58%}
+  .passagem h2{font-size:1.45rem;max-width:none}.passagem p{margin:5px 0 8px;font-size:1rem;line-height:1.3;max-width:none}
+  .passagem dl{grid-template-columns:1fr 1fr;gap:6px 18px}.passagem dt{line-height:1.2}.passagem dd{font-size:.95rem}
+  .passagem a{margin-top:10px;padding:12px 20px}
+}
