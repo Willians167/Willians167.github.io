@@ -1,5 +1,5 @@
 import './cidade.js';
-import { faixa, iniciarCena } from './nucleo.js';
+import { TOQUE, faixa, iniciarCena } from './nucleo.js';
 import { vista } from './sorveteria.vista.js';
 const PASTA = '/sorveteria/', FOLHAS = Array.from({ length: 19 }, (_, i) => i * 2);
 const secao = document.querySelector('#exemplos'), canvas = secao.querySelector('canvas'), g = canvas.getContext('2d');
@@ -42,7 +42,7 @@ async function montar() {
             g.drawImage(folhas[i], 919, 73.4, 392.1, 889.7);
     });
     await Promise.all(FOLHAS.map(async (n, i) => {
-        folhas[i] = mergulhar(await abrir(`derrete/${String(n).padStart(2, '0')}`));
+        folhas[i] = mergulhar(await abrir(`${TOQUE ? 'derrete-p' : 'derrete'}/${String(n).padStart(2, '0')}`));
         canvas.dataset.folhas = String(folhas.filter(Boolean).length);
         cena.redesenhar();
     }));

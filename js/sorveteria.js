@@ -1,4 +1,4 @@
-import { Pintor, abrirTela, faixa, iniciarCena, limitar, suave } from './nucleo.js';
+import { Pintor, TOQUE, abrirTela, faixa, iniciarCena, limitar, suave } from './nucleo.js';
 import { CENTRO, vista } from './sorveteria.vista.js';
 import { iniciarLoja } from './sorveteria.loja.js';
 import { CALDA, FOLHA, FUNDO, PECA, VS } from './sorveteria.shaders.js';
@@ -75,14 +75,17 @@ async function montar(gl) {
     await carregarFolhas(pintor, folhas, cena);
 }
 async function carregarFolhas(pintor, folhas, cena) {
-    const k = innerWidth < 700 ? .75 : 1, fila = [0, FOLHAS - 1, ...Array.from({ length: FOLHAS - 2 }, (_, i) => i + 1)];
+    const k = innerWidth < 700 ? .75 : 1, pasta = TOQUE ? 'derrete-p' : 'derrete', medida = TOQUE ? {} : { resizeWidth: 532 * k, resizeHeight: 1200 * k, resizeQuality: 'high' };
+    const fila = TOQUE ? [0, 46, ...Array.from({ length: 22 }, (_, i) => i * 2 + 2)] : [0, FOLHAS - 1, ...Array.from({ length: FOLHAS - 2 }, (_, i) => i + 1)];
+    if (TOQUE && scrollY < 40)
+        await new Promise(r => addEventListener('scroll', r, { once: true, passive: true }));
     const baixar = async () => {
         for (let i = fila.shift(); i !== undefined; i = fila.shift()) {
             try {
-                const resposta = await fetch(`${PASTA}derrete/${String(i).padStart(2, '0')}.webp`);
+                const resposta = await fetch(`${PASTA}${pasta}/${String(i).padStart(2, '0')}.webp`);
                 if (!resposta.ok)
                     continue;
-                const imagem = await createImageBitmap(await resposta.blob(), { premultiplyAlpha: 'premultiply', resizeWidth: 532 * k, resizeHeight: 1200 * k, resizeQuality: 'high' });
+                const imagem = await createImageBitmap(await resposta.blob(), { premultiplyAlpha: 'premultiply', ...medida });
                 folhas[i] = pintor.textura(imagem);
                 imagem.close();
                 canvas.dataset.folhas = String(folhas.filter(Boolean).length);

@@ -4,8 +4,9 @@ export function vista(proporcao, p) {
     const zoom = 1 + .05 * suave(0, .6, p);
     let w, h;
     if (proporcao < .9) {
-        w = Math.max(570, 1024 * proporcao * .98);
-        h = w / proporcao;
+        h = Math.max(570 / proporcao, 1024 * .98);
+        h += Math.max(0, Math.min(h * .2, 1375 - h)) * suave(.3, .46, p);
+        w = h * proporcao;
         return [CENTRO - w / 2, 1010 - h, w, h];
     }
     if (proporcao >= 1.5) {

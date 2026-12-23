@@ -6,7 +6,7 @@ const PASTA = '/petshop/', FOTOS = ['sujo', 'banho', 'molhado', 'sacode-e', 'sac
 const ROSTO = [858, 330], PALPEBRAS = [520, 90, 680, 520], BOLHAS = 26;
 const BANHO = .47, PARADAS = [
     { chega: 0, sai: .03, vista: mirar(768, 432, .88) }, { chega: .115, sai: .185, vista: mirar(1390, 375, .3) },
-    { chega: .255, sai: .315, vista: mirar(300, 385, .36) }, { chega: .365, sai: .42, vista: mirar(255, 600, innerHeight > innerWidth ? .27 : .19) }, { chega: .468, sai: 1, vista: mirar(806, 600, .03) },
+    { chega: .255, sai: .315, vista: mirar(300, 385, .36) }, { chega: .365, sai: .42, vista: mirar(255, 600, innerHeight > innerWidth ? .27 : .19) }, { chega: .468, sai: 1, vista: innerHeight > innerWidth ? mirar(262, 610, .13) : mirar(806, 600, .03) },
 ];
 const OLHOS = { sujo: [[768, 301], [941, 297]], pronto: [[768, 293], [941, 290]] };
 const secao = document.querySelector('#cena'), canvas = secao.querySelector('canvas');
@@ -60,7 +60,7 @@ function piscar(t) {
     return Math.max(uma(s), sorte > .7 ? uma(s - .3) : 0);
 }
 async function montar(gl) {
-    const pintor = new Pintor(gl, VS, { foto: FOTO, bolha: BOLHA }), fim = innerWidth < 700 && devicePixelRatio < 3 ? '-p' : '';
+    const pintor = new Pintor(gl, VS, { foto: FOTO, bolha: BOLHA }), fim = innerWidth < 700 && devicePixelRatio < 2.5 ? '-p' : '';
     const nomes = [...FOTOS.map(n => n + fim), 'sujo-olhos', 'pronto-olhos'];
     const [sujo, banho, molhado, esquerda, direita, pronto, sujoOlhos, prontoOlhos] = await Promise.all(nomes.map(n => pintor.carregar(`${PASTA}${n}.webp`)));
     const naLoja = new Pintor(gl, VS_LOJA, { loja: LOJA }), loja = await naLoja.carregar(enderecoLoja());

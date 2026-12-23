@@ -2,7 +2,7 @@
 :root{
   --noite:#191a1c;--parede:#26282b;--papel:#f3ecdc;--tinta:#1d1b19;--vermelho:#a8321f;--luz:#f5bd6a;--fio:#8f8779;--fio-escuro:#696b6e;
   --titulo:"Big Shoulders Display",Impact,sans-serif;--texto:"Atkinson Hyperlegible",Verdana,sans-serif;--musica:"Noto Music",serif;
-  --margem:clamp(20px,4.4vw,72px);--curva:cubic-bezier(.2,.7,.2,1);
+  --sobra:calc(100lvh - 100svh);--margem:clamp(20px,4.4vw,72px);--curva:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
@@ -18,10 +18,10 @@ ul,ol{list-style:none;padding:0}
 a{color:inherit;text-underline-offset:4px}
 
 #cena{height:1500vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noite)}
-.palco canvas{position:absolute;inset:0;width:100%;height:calc(100% - 136px);display:block}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--noite)}
+.palco canvas{position:absolute;inset:0;width:100%;height:calc(100% - 136px - var(--sobra));display:block}
 /* sombra no alto da sala, para o texto não disputar com a luz da porta */
-.palco::before{content:"";position:absolute;z-index:1;inset:0 0 136px;background:linear-gradient(var(--noite),transparent 68%);opacity:.72;pointer-events:none}
+.palco::before{content:"";position:absolute;z-index:1;inset:0 0 calc(136px + var(--sobra));background:linear-gradient(var(--noite),transparent 68%);opacity:.72;pointer-events:none}
 .topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:24px;align-items:center;padding:16px var(--margem);white-space:nowrap}
 .marca{font:800 1.9rem/1 var(--titulo);text-transform:uppercase}
 #som{margin-left:auto;min-height:48px;padding:8px 20px;border:0;background:var(--papel);color:var(--tinta);font-weight:700;cursor:pointer}
@@ -33,7 +33,8 @@ a{color:inherit;text-underline-offset:4px}
 .fala p{margin-top:16px;max-width:36ch;font-size:clamp(1.15rem,1.45vw,1.45rem);line-height:1.4}
 .final a{margin-top:24px}
 .js .fala{opacity:0}
-#partitura{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:136px;background:var(--papel);color:var(--tinta);display:block}
+.palco::after{content:"";position:absolute;inset:auto 0 0;height:var(--sobra);background:var(--papel)}
+#partitura{position:absolute;z-index:2;left:0;bottom:var(--sobra);width:100%;height:136px;background:var(--papel);color:var(--tinta);display:block}
 #partitura line{stroke:currentColor;stroke-width:1.1}
 #partitura .barras rect{fill:currentColor}
 #partitura .haste{stroke-width:1.5}#partitura .barra{stroke-width:5}
@@ -143,7 +144,7 @@ footer a:hover{text-decoration-thickness:3px}
   .fala,.fala.direita{left:20px;right:20px;top:84px;width:auto}
   .fala :is(h1,h2){font-size:clamp(3rem,15vw,7rem)}
   .fala p{margin-top:12px}
-  .instrumentos{padding:28px 20px 16px;justify-content:flex-start}.instrumentos span{font-size:3.4rem}
+  .instrumentos{padding:28px 56px 16px 20px;justify-content:flex-start;mask-image:linear-gradient(90deg,#000 calc(100% - 56px),#0000)}.instrumentos span{font-size:3.4rem}
   .tocar{height:70svh}
   #dica{padding-inline:16px;font-size:1.05rem}
   #teclas button{font-size:1.35rem}#teclas small{font-size:.9rem}
@@ -157,4 +158,9 @@ footer a:hover{text-decoration-thickness:3px}
   #grade small{font-size:.9rem}
   .salas{gap:24px}
 }
+.pular{display:none}
+@media (pointer:coarse){.js .fala:first-of-type{opacity:1}#cena{height:760vh}
+  .pular{display:block;position:absolute;z-index:2;right:12px;bottom:calc(var(--sobra) + 148px);padding:12px 16px;background:var(--noite);color:var(--papel);font-weight:700;line-height:1.2}}
+/* celular deitado */
+@media (pointer:coarse) and (max-height:500px){.topo{padding-block:8px}.fala,.fala.direita{top:62px;width:58vw;right:auto}.fala :is(h1,h2){font-size:2.3rem}.fala p{margin-top:6px;font-size:1.05rem}.final a{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.cheio{transition:none}#teclas .soou{animation:none}}

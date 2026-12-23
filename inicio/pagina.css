@@ -2,7 +2,7 @@
 :root{--papel-casa:#fef5e5;
   --tinta:#1f1433;--papel:#fff6df;--ceu:#ffc531;--magenta:#c2185f;--turquesa:#0c747b;
   --titulo:"Dela Gothic One",Impact,sans-serif;--texto:"Albert Sans",system-ui,sans-serif;
-  --margem:clamp(20px,5vw,80px);--curva:cubic-bezier(.2,.7,.2,1);
+  --sobra:calc(100lvh - 100svh);--margem:clamp(20px,5vw,80px);--curva:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
@@ -22,7 +22,7 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .js .fala{opacity:0}
 .sem-cena .abertura{height:100svh}.sem-cena .fala{display:none}.sem-cena .fala:first-of-type{display:block;opacity:1}.sem-cena .abertura canvas{display:none}
 .amostra{height:260vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:url(../sorveteria/fundo.webp) 70% 60%/cover}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:url(../sorveteria/fundo.webp) 70% 60%/cover}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .legenda{position:absolute;left:var(--margem);top:18%;width:min(44vw,620px)}
 .legenda h2{font-size:clamp(2.4rem,5.6vw,6rem)}
@@ -44,4 +44,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-aspect-ratio:9/10){.fala{width:auto;right:20px;top:5%}.fala h1{font-size:min(9.8vw,5rem)}
   .legenda{top:4.5%;width:auto;right:20px}.legenda p{margin-top:10px}.legenda .botao{margin-top:12px;padding:12px 22px}
   .processo,.casa{grid-template-columns:minmax(0,1fr)}.processo h2{position:static}}
+.pular{display:none}
+@media (pointer:coarse){.js .fala:first-of-type{opacity:1}.abertura{height:320vh}.amostra{height:200vh}
+  .pular{display:block;position:absolute;z-index:2;right:16px;bottom:calc(var(--sobra) + 16px);padding:13px 18px;border-radius:6px;background:var(--papel);color:var(--tinta);font-weight:700;line-height:1.2;text-decoration:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

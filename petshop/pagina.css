@@ -2,7 +2,7 @@
 :root{
   --parede:#f7f6f1;--branco:#fff;--tinta:#22382a;--salvia:#93a486;--verde:#3d5c41;--fio:#c9cfc2;--laranja:#b13c12;--sombra:#22382a40;
   --titulo:Gabarito,"Trebuchet MS",sans-serif;--texto:"Hanken Grotesk",Verdana,sans-serif;
-  --margem:clamp(20px,4vw,64px);--curva:cubic-bezier(.2,.7,.2,1);
+  --sobra:calc(100lvh - 100svh);--margem:clamp(20px,4vw,64px);--curva:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
@@ -17,7 +17,7 @@ ul{list-style:none;padding:0}
 a{color:inherit;text-underline-offset:4px}
 
 #cena{height:1300vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--salvia)}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--salvia)}
 .palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:8px 28px;align-items:center;padding:8px var(--margem);background:var(--parede);white-space:nowrap;font-size:1rem}
 .topo .marca{font:700 1.7rem/1 var(--titulo);color:var(--verde)}
@@ -120,14 +120,18 @@ footer a:hover{text-decoration-thickness:3px}
   .fala{top:13%;width:auto;right:var(--margem)}
   .fala :is(h1,h2){font-size:clamp(2.6rem,12vw,5.6rem)}
   .fala a{margin-top:16px}
-  .etiqueta,.etiqueta.direita{top:auto;bottom:20px;left:12px;right:12px;padding:20px}
+  .etiqueta,.etiqueta.direita{top:auto;bottom:calc(var(--sobra) + 20px);left:12px;right:12px;padding:20px}
   .etiqueta :is(h1,h2){font-size:clamp(1.9rem,8.4vw,3.4rem)}
   #loja{display:block}
   .foto{position:relative;height:66svh;min-height:440px}
-  .lados{top:0;left:0}.setores{left:0;right:0;bottom:0;max-width:none}.setores span,.lados span{padding-inline:16px}
+  .lados{top:0;left:0}.setores{left:0;right:0;bottom:0;max-width:none}.setores span,.lados span{padding-inline:16px}.setores{padding-right:36px;mask-image:linear-gradient(90deg,#000 calc(100% - 44px),#0000)}
   #ver-tudo{right:12px;bottom:12px}
   .preco{padding:8px;max-width:132px}.preco b{font-size:.9rem;line-height:1.1}.preco small{font-size:1.05rem}
   .painel{min-height:0;padding:24px 20px 40px}
   #itens li{grid-template-columns:minmax(0,1fr) auto 4.9rem;gap:8px}
 }
+@media (pointer:coarse){.js .fala:first-of-type{opacity:1}#cena{height:760vh}#peso,#pescoco{min-height:44px}}
+@media (max-width:480px){.topo{display:grid;grid-template-columns:1fr auto;gap:0 16px}.topo span:nth-child(2){grid-area:2/1;line-height:1.1}.topo a{grid-area:1/2/3}}
+/* celular deitado */
+@media (pointer:coarse) and (max-height:500px){.fala{top:64px;width:34vw;right:auto}.fala :is(h1,h2),.etiqueta :is(h1,h2){font-size:1.7rem;line-height:1.05}.fala p,.etiqueta p{margin-top:8px;font-size:1rem}.etiqueta,.etiqueta.direita{top:auto;width:46vw;padding:14px 18px}.etiqueta{right:auto}.etiqueta.direita{left:auto}}
 @media (prefers-reduced-motion:reduce){.cheio{transition:none}}

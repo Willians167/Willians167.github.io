@@ -3,14 +3,14 @@
   --roxo:#35102f;--creme:#fff4dc;--ceu:#f99a2b;--framboesa:#a50f45;--manga:#f5a623;--pistache:#b4ba52;
   --sombra:rgb(30 6 26/.55);--risco:rgb(53 16 47/.25);--apagado:#a48a9c;--veu:rgb(255 244 220/.16);--sombra-forte:rgb(30 6 26/.72);
   --titulo:Shrikhand,"Cooper Black",serif;--texto:Figtree,system-ui,sans-serif;
-  --margem:clamp(20px,5vw,80px);--curva:cubic-bezier(.2,.7,.2,1);
+  --sobra:calc(100lvh - 100svh);--margem:clamp(20px,5vw,80px);--curva:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
 body{background:var(--ceu);color:var(--roxo);font-family:var(--texto);font-weight:500}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 #cena{height:900vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:url(fundo.webp) 70% 60%/cover}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:url(fundo.webp) 70% 60%/cover}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(16px,2.6vw,32px) var(--margem)}
 .marca{font-family:var(--titulo);font-size:clamp(1.4rem,2vw,1.8rem)}
@@ -100,4 +100,9 @@ html:not(.js) :is(.pedido,.lado,.filtros){display:none}
 @media (max-aspect-ratio:9/10){.t{top:10.5%;--meio:0px;width:auto;right:20px}.t.fim{top:34%}.t p{margin-top:8px}.t .botao{margin-top:16px}}
 @media (max-width:1000px){.dentro{grid-template-columns:minmax(0,1fr)}.loja :is(.pedido,.fila,.rodape){grid-area:auto/1}.dentro{grid-template-rows:none}.balcao{margin-right:calc(-1*var(--margem));border-radius:0}.rodape{order:1}.mostra{height:min(440px,90vw)}.loja:not(.no-balcao) .resumo{display:flex}.comanda{scroll-margin-top:20px}}
 @media (max-width:640px){.balcao{overflow-x:auto;scrollbar-width:none}.cubas{width:235vw}.arraste{display:inline}.plaquinha strong{font-size:1.15rem}}
+.pular{display:none}
+@media (pointer:coarse){.js .t:first-of-type{opacity:1}#cena{height:640vh}.discreto{min-height:44px}.pular{min-height:44px}
+  .topo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}.pular{display:block;grid-area:1/2/3;padding:12px 0;color:inherit;font-weight:700;text-underline-offset:4px}.t{top:12.5%}.t:not(.sabor,.fim) :is(h1,h2){font-size:min(2.6rem,10.5vw)}}
+/* celular deitado */
+@media (pointer:coarse) and (max-height:500px){.t,.t.fim{top:72px;--meio:0px;width:46vw}.t :is(h1,h2),.t.sabor h2,.t:not(.sabor,.fim) :is(h1,h2){font-size:2.2rem}.t p{margin-top:8px}.t .botao{margin-top:14px;padding:13px 22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
