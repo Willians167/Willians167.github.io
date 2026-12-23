@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <script>document.documentElement.classList.add("js")</script>
+    <title>Vão Livre, estúdio de arquitetura (projeto conceitual)</title><meta name="description" content="Role a p&#xE1;gina e veja uma casa sair do papel, da planta &#xE0; luz da noite. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="V&#xE3;o Livre, est&#xFA;dio de arquitetura" />
+<meta property="og:description" content="Role a p&#xE1;gina e veja uma casa sair do papel, da planta &#xE0; luz da noite. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:url" content="https://willians167.github.io/exemplos/arquitetura" />
+<meta property="og:image" content="https://willians167.github.io/arquitetura/previa.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Saira:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="/arquitetura/pagina.css?v=nvvoondxmh" />
+    <script type="module" src="/js/arquitetura.js?v=8kkvtrryru"></script></head>
+<body>
+
+
+<main><section id="cena" data-cena><div class="palco"><canvas class="pintura" role="img" aria-label="Uma casa sai do papel: a planta é riscada vista de cima, a câmera inclina, as paredes sobem, o jardim ganha cor, o andar de cima pousa e a noite acende as janelas"></canvas>
+            <canvas class="risco" aria-hidden="true"></canvas>
+            <header class="topo"><span class="marca">Vão Livre</span><span>Projeto conceitual</span></header>
+            <h1 class="abre" data-de="-1" data-ate=".13">Do traço à casa</h1>
+            <div class="carimbo"><p class="folha"><span id="folha">Folha 1/5</span><span id="desenho">Planta baixa</span></p>
+                <div class="falas"><p class="fala" data-de="-1" data-ate=".10">Role a página para construir</p>
+                    <h2 class="fala" data-de=".10" data-ate=".215">Tudo começa visto de cima</h2>
+                    <h2 class="fala" data-de=".225" data-ate=".42">As paredes sobem da planta</h2>
+                    <h2 class="fala" data-de=".43" data-ate=".62">O desenho vira matéria</h2>
+                    <h2 class="fala" data-de=".63" data-ate=".85">O andar de cima pousa</h2>
+                    <div class="fala" data-de=".86" data-ate="2"><h2>A luz de cada hora</h2>
+                        <label class="hora" for="hora">Mude a hora do dia <output id="mostrador" for="hora">9h00</output></label>
+                        <input id="hora" type="range" min="0" max="100" value="0"></div></div></div></div></section>
+
+    <section class="estudio" id="programa"><header class="abertura"><h2>Agora, a sua casa</h2>
+            <fieldset class="visao"><legend>Ver o projeto como</legend>
+                <label><input type="radio" name="visao" value="cliente" checked><span>Cliente</span></label>
+                <label><input type="radio" name="visao" value="estudio"><span>Estúdio <b id="novas"></b></span></label></fieldset></header>
+
+        <div class="mesa"><div class="painel so-cliente"><fieldset class="lista"><legend>Quem vai morar</legend>
+                    <label><input type="radio" name="familia" value="casal" checked><span>Casal</span></label>
+                    <label><input type="radio" name="familia" value="bebe"><span>Casal e bebê</span></label>
+                    <label><input type="radio" name="familia" value="filhos"><span>Casal e dois filhos</span></label>
+                    <label><input type="radio" name="familia" value="bebe-filhos"><span>Casal, bebê e dois filhos</span></label></fieldset>
+                <label class="marcar"><input type="checkbox" id="trabalha"><span>Alguém trabalha em casa</span></label>
+                <div class="usos"><label for="uso-q2">Cômodo do meio</label>
+                    <select id="uso-q2"><option value="solteiro">Quarto de solteiro</option><option value="bebe">Quarto do beb&#xEA;</option><option value="escritorio">Escrit&#xF3;rio</option><option value="patio">P&#xE1;tio com jardim</option></select>
+                    <label for="uso-q3">Cômodo do canto</label>
+                    <select id="uso-q3"><option value="hospedes">Quarto de h&#xF3;spedes</option><option value="criancas">Quarto das crian&#xE7;as</option><option value="escritorio">Escrit&#xF3;rio</option><option value="patio">P&#xE1;tio com jardim</option></select></div>
+                <p class="total"><span>Área construída estimada</span><output id="total"></output></p>
+                <button type="button" class="botao" id="enviar">Enviar ao estúdio</button>
+                <p id="aviso" role="status"></p></div>
+
+            <div class="painel so-estudio"><p id="moradores"></p>
+                <table><caption>Quadro de áreas, em m²</caption>
+                    <tbody id="areas"></tbody>
+                    <tfoot><tr><th scope="row">Área útil</th><td id="util"></td></tr>
+                        <tr><th scope="row">Área construída</th><td id="construida"></td></tr>
+                        <tr><th scope="row">Ocupação do terreno</th><td id="ocupacao"></td></tr></tfoot></table>
+                <h3 id="titulo-revisoes" tabindex="-1">Revisões pedidas</h3>
+                <p id="rodadas"></p>
+                <p id="sem-revisao">Nenhuma por enquanto. Se o cliente mudar um cômodo depois do envio, o pedido aparece aqui.</p>
+                <ol id="revisoes"></ol></div>
+
+            <div class="maquete" tabindex="-1"><div class="cena-maquete"><img src="/arquitetura/maquete/cena.webp" width="1792" height="1008" loading="lazy" alt="Maquete de uma casa térrea sem telhado, sobre base de cortiça, com três quartos, banheiro e sala integrada voltada para um espelho d'água"><img class="uso meio" data-vaga="q2" data-uso="solteiro" src="/arquitetura/maquete/q2-solteiro.webp" width="504" height="360" loading="lazy" alt /><img class="uso meio" data-vaga="q2" data-uso="bebe" src="/arquitetura/maquete/q2-bebe.webp" width="504" height="360" loading="lazy" alt /><img class="uso meio" data-vaga="q2" data-uso="escritorio" src="/arquitetura/maquete/q2-escritorio.webp" width="504" height="360" loading="lazy" alt /><img class="uso meio" data-vaga="q2" data-uso="patio" src="/arquitetura/maquete/q2-patio.webp" width="504" height="360" loading="lazy" alt /><img class="uso canto" data-vaga="q3" data-uso="hospedes" src="/arquitetura/maquete/q3-hospedes.webp" width="672" height="360" loading="lazy" alt /><img class="uso canto" data-vaga="q3" data-uso="criancas" src="/arquitetura/maquete/q3-criancas.webp" width="672" height="360" loading="lazy" alt /><img class="uso canto" data-vaga="q3" data-uso="escritorio" src="/arquitetura/maquete/q3-escritorio.webp" width="672" height="360" loading="lazy" alt /><img class="uso canto" data-vaga="q3" data-uso="patio" src="/arquitetura/maquete/q3-patio.webp" width="672" height="360" loading="lazy" alt /><button type="button" class="comodo meio" data-vaga="q2"></button>
+                    <button type="button" class="comodo canto" data-vaga="q3"></button>
+                    <p class="chamada" style="left:24.5%;top:37.2%">Quarto do casal <span>14,50 m²</span></p>
+                    <p class="chamada" style="left:41.7%;top:37.2%">Banheiro <span>6,20 m²</span></p>
+                    <p class="chamada troca" style="left:59.8%;top:37.2%"><b id="nome-q2">Quarto de solteiro</b> <span>10,40 m²</span></p>
+                    <p class="chamada troca" style="left:76.3%;top:37.2%"><b id="nome-q3">Pátio com jardim</b> <span>13,20 m²</span></p>
+                    <p class="chamada" style="left:50%;top:72.4%">Sala, jantar e cozinha <span>46,00 m²</span></p>
+                    <div class="bussola"><svg id="norte" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27"></circle><path d="M0 -20 L10 14 L0 7 L-10 14 Z"></path></svg><span>Norte</span></div></div></div>
+
+            <p class="dica so-cliente">Toque no quarto do meio ou no do canto para trocar o uso.<span class="arraste"> Arraste para ver a maquete inteira.</span></p>
+            <p class="dica so-estudio">A maquete mostra o último programa que o cliente enviou.</p></div>
+
+        <div class="lote"><fieldset class="lista"><legend>Tamanho do terreno</legend>
+                <label><input type="radio" name="terreno" value="10x25"><span>10 x 25 m</span></label>
+                <label><input type="radio" name="terreno" value="12x30" checked><span>12 x 30 m</span></label>
+                <label><input type="radio" name="terreno" value="15x30"><span>15 x 30 m</span></label></fieldset>
+            <p id="recuo"></p>
+            <fieldset class="lista"><legend>Para onde os quartos olham</legend>
+                <label><input type="radio" name="sol" value="leste" checked><span>Leste</span></label>
+                <label><input type="radio" name="sol" value="norte"><span>Norte</span></label>
+                <label><input type="radio" name="sol" value="sul"><span>Sul</span></label>
+                <label><input type="radio" name="sol" value="oeste"><span>Oeste</span></label></fieldset>
+            <p id="insolacao"></p></div>
+
+        <h3 class="so-cliente">O que você recebe em cada etapa</h3>
+        <h3 class="so-estudio">Etapas do contrato</h3>
+        <ol class="etapas"><li><h4>Programa de necessidades</h4><p class="so-cliente">Uma lista do que a casa precisa ter, com &#xE1;reas.</p><p class="decide so-cliente">Voc&#xEA; decide o que &#xE9; essencial.</p><p class="so-estudio">Entrevista, levantamento do terreno e quadro de &#xE1;reas.</p><p class="situacao"></p></li><li><h4>Estudo preliminar</h4><p class="so-cliente">Plantas simples e a maquete, para enxergar a ideia.</p><p class="decide so-cliente">Voc&#xEA; decide o caminho da casa.</p><p class="so-estudio">Implanta&#xE7;&#xE3;o, plantas, cortes esquem&#xE1;ticos e volumetria.</p><p class="situacao"></p></li><li><h4>Anteprojeto</h4><p class="so-cliente">Plantas com medidas, fachadas e materiais principais.</p><p class="decide so-cliente">Voc&#xEA; aprova tamanhos e materiais.</p><p class="so-estudio">Plantas cotadas, cortes, fachadas e quadro de esquadrias.</p><p class="situacao"></p></li><li><h4>Projeto legal</h4><p class="so-cliente">O projeto no formato que a prefeitura pede.</p><p class="decide so-cliente">Voc&#xEA; assina como propriet&#xE1;rio.</p><p class="so-estudio">Pranchas no padr&#xE3;o da prefeitura, memorial e RRT.</p><p class="situacao"></p></li><li><h4>Projeto executivo</h4><p class="so-cliente">Todos os detalhes para or&#xE7;ar e construir.</p><p class="decide so-cliente">Voc&#xEA; leva para a obra.</p><p class="so-estudio">Detalhamento, pagina&#xE7;&#xE3;o de pisos, esquadrias e compatibiliza&#xE7;&#xE3;o.</p><p class="situacao"></p></li></ol>
+        <div class="andamento so-estudio"><label class="marcar" id="rrt-linha" hidden><input type="checkbox" id="rrt"><span>RRT de projeto registrado no CAU</span></label>
+            <button type="button" class="botao" id="avancar" hidden>Cliente aprovou a etapa</button>
+            <p id="trava" role="status" tabindex="-1"></p></div>
+        <p class="nota">Medidas, etapas e regras de contrato são de demonstração. Recuos e aprovação mudam em cada cidade. Nada é enviado.</p></section>
+
+    <section class="outra"><img src="/arquitetura/outra.webp" width="1536" height="1024" loading="lazy" alt="Outra casa do estúdio, com varanda, brises de madeira e espelho d'água na entrada">
+        <div><h2>A próxima casa começa com uma conversa</h2>
+            <p>O terreno, a rotina de quem vai morar e o sol da tarde entram no desenho desde o primeiro traço.</p>
+            <a id="repetir" class="botao" href="#cena">Construir de novo</a>
+            <a class="elo" href="/">Ver outros exemplos</a></div></section></main></body></html>

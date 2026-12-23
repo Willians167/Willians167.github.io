@@ -1,0 +1,47 @@
+/* Hallmark · genre: playful · theme: custom · signature: a cidade ilustrada e as amostras guiadas pela rolagem */
+:root{--papel-casa:#fef5e5;
+  --tinta:#1f1433;--papel:#fff6df;--ceu:#ffc531;--magenta:#c2185f;--turquesa:#0c747b;
+  --titulo:"Dela Gothic One",Impact,sans-serif;--texto:"Albert Sans",system-ui,sans-serif;
+  --margem:clamp(20px,5vw,80px);--curva:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)}
+:is(h1,h2,h3){font-family:var(--titulo);font-weight:400;line-height:1.04;text-wrap:balance;overflow-wrap:break-word}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.botao{display:inline-block;margin-top:28px;padding:16px 28px;border-radius:6px;background:var(--tinta);color:var(--papel);font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .2s var(--curva),transform .12s var(--curva)}
+.botao:hover{background:var(--magenta)}.botao:active{transform:scale(.98)}
+.abertura{height:480vh;position:relative}
+.abertura .palco{background:url(cidade.webp) 50% 0/cover}
+.fala{--meio:0px;position:absolute;left:var(--margem);top:clamp(28px,6vh,64px);width:min(43vw,820px)}
+.fala h1{font-size:clamp(2.4rem,4.6vw,6rem);white-space:nowrap}
+.fala h2{font-size:clamp(2.4rem,4.9vw,6rem)}
+.fala p{margin-top:16px;text-wrap:pretty;max-width:36ch;font-size:clamp(1.1rem,1.5vw,1.5rem);line-height:1.4}
+.fala .botao{margin-top:20px}
+.noite{color:var(--papel)}
+.js .fala{opacity:0}
+.sem-cena .abertura{height:100svh}.sem-cena .fala{display:none}.sem-cena .fala:first-of-type{display:block;opacity:1}.sem-cena .abertura canvas{display:none}
+.amostra{height:260vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:url(../sorveteria/fundo.webp) 70% 60%/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legenda{position:absolute;left:var(--margem);top:18%;width:min(44vw,620px)}
+.legenda h2{font-size:clamp(2.4rem,5.6vw,6rem)}
+.legenda p{margin-top:18px;max-width:30ch;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.4}
+.casa{background:var(--papel-casa);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(56px,7vw,112px) var(--margem)}
+.casa img{order:1;width:100%;height:auto}
+.casa h2{font-size:clamp(2.4rem,5vw,5.4rem)}
+.casa p{margin-top:20px;max-width:34ch;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.4}
+.proximos{background:var(--turquesa);color:var(--papel);padding:clamp(64px,9vw,128px) var(--margem)}
+.proximos h2{font:700 1.25rem/1.3 var(--texto)}
+.proximos ul{list-style:none;padding:0;margin-top:20px;font:400 clamp(2rem,5.4vw,5.6rem)/1.14 var(--titulo)}
+.proximos a{color:inherit;text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.14em}.proximos a:is(:hover,:focus-visible){text-decoration-thickness:.09em}
+.proximos p{margin-top:28px;font-size:1.25rem}
+.processo{background:var(--papel);padding:clamp(72px,10vw,150px) var(--margem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.processo h2{font-size:clamp(2.2rem,4.6vw,4.8rem);position:sticky;top:48px}
+.processo ol{padding:0;list-style:none;display:grid;gap:clamp(36px,4vw,60px)}
+.processo h3{font-size:clamp(1.5rem,2.3vw,2.2rem);color:var(--magenta)}
+.processo p{margin-top:10px;max-width:46ch;font-size:1.2rem}
+@media (max-aspect-ratio:9/10){.fala{width:auto;right:20px;top:5%}.fala h1{font-size:min(9.8vw,5rem)}
+  .legenda{top:4.5%;width:auto;right:20px}.legenda p{margin-top:10px}.legenda .botao{margin-top:12px;padding:12px 22px}
+  .processo,.casa{grid-template-columns:minmax(0,1fr)}.processo h2{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

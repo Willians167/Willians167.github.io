@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <script>document.documentElement.classList.add("js")</script>
+    <title>Quintal, petshop (projeto conceitual)</title><meta name="description" content="Entre na loja, compre direto da prateleira e veja o lado de quem atende. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quintal, petshop" />
+<meta property="og:description" content="Entre na loja, compre direto da prateleira e veja o lado de quem atende. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:url" content="https://willians167.github.io/exemplos/petshop" />
+<meta property="og:image" content="https://willians167.github.io/petshop/previa.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Hanken+Grotesk:wght@500;700&display=swap">
+    <link rel="stylesheet" href="/petshop/pagina.css?v=xtgets24n1" />
+    <script type="module" src="/js/petshop.js?v=qgmuy0m5ox"></script></head>
+<body>
+
+
+<main><section id="cena" data-cena><div class="palco"><canvas role="img" aria-label="Passeio por um petshop claro, com paredes verdes, prateleiras de madeira e um cachorro pintado a óleo na parede. No fim, um vira-lata caramelo coberto de lama toma banho numa banheira e sai limpo, de lenço verde"></canvas>
+            <header class="topo"><span class="marca">Quintal</span><span>Projeto conceitual</span><a href="#loja">Ir às compras</a></header>
+            <div class="fala etiqueta" data-de="-1" data-ate=".055"><h1 id="titulo" tabindex="-1">Entre, a loja é deles</h1><p>Role para andar pelas prateleiras</p></div>
+            <div class="fala etiqueta" data-de=".1" data-ate=".2"><h2>Ração que dura o tempo certo</h2><p>Pelo peso do pet, dizemos quantos dias o saco dura.</p></div>
+            <div class="fala etiqueta" data-de=".24" data-ate=".33"><h2>Guia certa para cada puxão</h2><p>Largura pelo peso, coleira com folga de dois dedos.</p></div>
+            <div class="fala etiqueta direita" data-de=".35" data-ate=".435"><h2>Xampu de cão não é de gato</h2><p>Algumas fórmulas fazem mal a gatos. Avisamos antes de você levar.</p></div>
+            <div class="fala" data-de=".49" data-ate=".565"><h2>Este achou uma poça</h2><p>Aqui também tem banho e tosa.</p></div>
+            <div class="fala" data-de=".592" data-ate=".698"><h2>Xampu, duas vezes</h2><p>As bolhas estouram com um toque.</p></div>
+            <div class="fala" data-de=".709" data-ate=".772"><h2>Enxágue sem pressa</h2><p>Resto de xampu no pelo pode dar coceira.</p></div>
+            <div class="fala" data-de=".78" data-ate=".849"><h2>Afaste-se</h2></div>
+            <div class="fala" data-de=".86" data-ate=".923"><h2>Secador no morno</h2><p>Quem tem medo do barulho seca na toalha.</p></div>
+            <div class="fala" data-de=".939" data-ate="2"><h2>Pode vir buscar</h2><a class="cheio" href="#loja">Ir às prateleiras</a></div></div></section>
+
+    <section id="loja" aria-label="Loja"><div class="foto"><canvas id="vitrine" aria-hidden="true"></canvas>
+            <div id="alvos" role="group" aria-label="Produtos na prateleira"></div>
+            <fieldset class="lados"><legend class="oculto">Quem está usando</legend>
+                <label><input type="radio" name="lado" value="cliente" checked><span>Cliente</span></label>
+                <label><input type="radio" name="lado" value="equipe"><span>Equipe <em id="novos"></em></span></label></fieldset>
+            <fieldset class="setores"><legend class="oculto">Setor da loja</legend><label><input type="radio" name="setor" value="racao" checked /><span>Ra&#xE7;&#xE3;o</span></label><label><input type="radio" name="setor" value="passeio" /><span>Passeio</span></label><label><input type="radio" name="setor" value="brinquedo" /><span>Brinquedos</span></label><label><input type="radio" name="setor" value="higiene" /><span>Higiene</span></label><label><input type="radio" name="setor" value="banho" /><span>Banho e tosa</span></label></fieldset>
+            <button type="button" class="cheio" id="ver-tudo" hidden>Ver a loja toda</button></div>
+
+        <div class="painel"><p id="aviso" role="status"></p>
+            <div id="cliente"><p class="pet" id="pet">
+                    Compro para um <select id="bicho" aria-label="Esp&#xE9;cie"><option value="cao">cão</option><option value="gato">gato</option></select>
+                    <select id="fase" aria-label="Fase"><option value="filhote">filhote</option><option value="adulto" selected>adulto</option><option value="castrado">castrado</option><option value="idoso">idoso</option></select>
+                    <span class="junto">de <input id="peso" type="number" min="1" max="80" step="0.5" value="12" inputmode="decimal" aria-label="Peso em quilos"> kg</span><span id="pescoco-linha" class="junto">, <input id="pescoco" type="number" min="15" max="80" value="36" inputmode="numeric" aria-label="Pescoço em centímetros"> cm de pescoço</span></p>
+                <h2 id="produto"></h2>
+                <fieldset id="opcoes"><legend class="oculto">Opções</legend></fieldset>
+                <p id="conselho" role="status"></p>
+                <p id="marcar" hidden><label for="hora">Horário no sábado</label> <select id="hora"></select></p>
+                <div class="compra"><p><b id="valor"></b><small id="motivo"></small></p><button type="button" class="cheio" id="por"></button></div>
+
+                <div id="meu" hidden><h3 id="titulo-meu" tabindex="-1">Seu atendimento</h3><div id="andamento"></div><button type="button" class="simples" id="ver-equipe">Ver do lado da equipe</button></div>
+                <p id="cesta-vazia">Toque num produto da prateleira para ver tamanho e preço.</p>
+                <div id="cesta" hidden><h3>Cesta</h3>
+                    <ul id="itens"></ul>
+                    <fieldset class="entrega"><legend class="oculto">Como receber</legend>
+                        <label><input type="radio" name="entrega" value="loja" checked><span>Retirar na loja</span></label>
+                        <label><input type="radio" name="entrega" value="casa"><span>Receber em casa</span></label></fieldset>
+                    <p id="frete"></p>
+                    <div class="compra"><p><b id="total"></b></p><button type="button" class="cheio" id="fechar">Fechar pedido</button></div></div></div>
+
+            <div id="equipe" hidden><h2>Hoje na loja</h2>
+                <h3 id="titulo-pedidos" tabindex="-1">Separar</h3>
+                <div id="pedidos"></div><p id="sem-pedido" hidden>Nenhum pedido esperando.</p>
+                <h3 id="titulo-prateleira" tabindex="-1">Prateleira</h3>
+                <ul id="prateleira"></ul><p id="em-ordem" hidden>Tudo reposto e dentro do prazo.</p>
+                <h3 id="titulo-banhos" tabindex="-1">Banho e tosa</h3>
+                <ul id="banhos"></ul></div></div></section>
+
+    <footer><p>Loja, preços, estoque e quantidades de ração são de demonstração. Nada é enviado nem cobrado. A porção certa está no rótulo e com o veterinário.</p>
+        <p><a id="repetir" href="#cena">Entrar de novo na loja</a><a href="/">Ver outros exemplos</a></p></footer></main></body></html>

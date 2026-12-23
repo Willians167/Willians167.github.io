@@ -1,0 +1,133 @@
+/* Hallmark · genre: modern-minimal · theme: custom · signature: a câmera gira dentro da loja e a compra acontece na própria prateleira */
+:root{
+  --parede:#f7f6f1;--branco:#fff;--tinta:#22382a;--salvia:#93a486;--verde:#3d5c41;--fio:#c9cfc2;--laranja:#b13c12;--sombra:#22382a40;
+  --titulo:Gabarito,"Trebuchet MS",sans-serif;--texto:"Hanken Grotesk",Verdana,sans-serif;
+  --margem:clamp(20px,4vw,64px);--curva:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--parede);color:var(--tinta);font:500 1.1rem/1.45 var(--texto)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--titulo);font-weight:700;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+fieldset{border:0;padding:0;min-width:0}
+ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:4px}
+
+#cena{height:1300vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--salvia)}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:8px 28px;align-items:center;padding:8px var(--margem);background:var(--parede);white-space:nowrap;font-size:1rem}
+.topo .marca{font:700 1.7rem/1 var(--titulo);color:var(--verde)}
+.topo a{margin-left:auto;padding:12px 0;font-weight:700}
+.fala{--meio:0px;position:absolute;z-index:2;left:var(--margem);top:19%;width:min(35vw,600px);pointer-events:none}
+.fala :is(h1,h2){font-size:clamp(2.6rem,5.6vw,6.2rem);line-height:.98;letter-spacing:-.02em}
+.fala p{margin-top:16px;max-width:28ch;font-size:clamp(1.15rem,1.4vw,1.4rem);line-height:1.38}
+.fala a{pointer-events:auto;margin-top:28px}
+.js .fala{opacity:0}
+/* etiqueta de gôndola: os textos da loja falam como as placas de preço */
+.etiqueta{top:auto;bottom:clamp(20px,5vh,56px);width:min(38vw,520px);padding:24px 28px;background:var(--branco);box-shadow:0 12px 32px var(--sombra)}
+.etiqueta :is(h1,h2){font-size:clamp(2rem,3.1vw,3.3rem);line-height:1.02}
+.etiqueta.direita{left:auto;right:var(--margem)}
+.etiqueta p{margin-top:12px;max-width:36ch;font-size:1.15rem}
+
+.cheio{display:inline-grid;place-items:center;min-height:52px;padding:12px 24px;border:0;border-radius:8px;background:var(--verde);color:var(--branco);font-weight:700;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s var(--curva)}
+.cheio:hover{background:var(--tinta)}
+.cheio:active{transform:translateY(1px)}
+.cheio:disabled{background:var(--fio);color:var(--tinta);cursor:not-allowed}
+.simples{min-height:44px;padding:8px 0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.simples:hover{color:var(--verde);text-decoration-thickness:3px}
+.oculto,#loja input[type=radio]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+#loja label{position:relative;cursor:pointer}
+#loja label:has(input[type=radio]:focus-visible){outline:3px solid var(--tinta);outline-offset:3px}
+.junto{white-space:nowrap}
+
+#loja{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,31vw,500px);align-items:start}
+.foto{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--salvia)}
+.foto canvas{width:100%;height:100%;display:block}
+#alvos{position:absolute;inset:0}
+#alvos button{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+#alvos button::before{content:"";position:absolute;inset:0;border:3px solid var(--branco);opacity:0;box-shadow:0 0 0 2px var(--tinta)}
+#alvos button:hover::before,#alvos [aria-pressed=true]::before{opacity:1}
+/* etiquetas sempre acima das áreas de toque vizinhas */
+.preco{position:absolute;z-index:1;left:0;top:0;width:max-content;max-width:min(188px,44vw);padding:8px 12px;background:var(--branco);box-shadow:0 4px 12px var(--sombra);text-align:left;line-height:1.2}
+.preco b,.preco small{display:block}.preco b{font-size:.95rem}.preco small{margin-top:4px;font:700 1.2rem/1 var(--titulo);color:var(--verde)}
+[aria-pressed=true]>.preco{z-index:2;background:var(--tinta);color:var(--branco)}[aria-pressed=true] small{color:inherit}
+.preco.alerta small{color:var(--laranja)}
+.lados,.setores{position:absolute;z-index:3;display:flex;background:var(--branco)}
+.lados{top:20px;left:20px}
+.setores{left:20px;bottom:20px;max-width:calc(100% - 40px);overflow-x:auto;scrollbar-width:none}
+.lados span,.setores span{display:grid;grid-auto-flow:column;gap:8px;align-items:center;min-height:48px;padding:8px 20px;font-weight:700;white-space:nowrap}
+.lados label:hover,.setores label:hover{background:var(--parede)}
+.lados :checked+span,.setores :checked+span{background:var(--verde);color:var(--branco)}
+.lados em{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--laranja);color:var(--branco);font-size:.9rem}.lados em:empty{display:none}
+#ver-tudo{position:absolute;right:20px;bottom:20px;z-index:3}
+
+.painel{min-height:100vh;padding:32px clamp(20px,2.4vw,40px) 48px}
+.painel h2{font-size:clamp(2rem,2.6vw,2.7rem);line-height:1.04}
+.painel h3{margin:40px 0 12px;font-size:1.5rem;line-height:1.1}
+#aviso{margin-bottom:16px;padding:12px 16px;background:var(--tinta);color:var(--branco);font-weight:700}#aviso:empty{display:none}
+.pet{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--fio);line-height:2.3}
+.pet :is(select,input),#marcar select{min-height:44px;padding:0 4px;border:0;border-bottom:2px solid var(--verde);background:none;color:var(--verde);font-weight:700;field-sizing:content}
+.pet input{min-width:3ch;appearance:textfield;-moz-appearance:textfield}.pet input::-webkit-inner-spin-button{display:none}
+.pet :is(select,input):hover{background:var(--branco)}
+#opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#opcoes span{display:grid;place-content:center;min-width:72px;min-height:56px;padding:8px 16px;background:var(--branco);font-weight:700;text-align:center;line-height:1.15}
+#opcoes label:hover span{background:var(--fio)}
+#opcoes :checked+span{background:var(--verde);color:var(--branco)}
+#opcoes small{font-size:.9rem;font-weight:500}
+#conselho{min-height:4.4em;margin-top:20px}
+.alerta#conselho{color:var(--laranja);font-weight:700}
+#marcar{margin-bottom:12px}
+.compra{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:8px}
+.compra b{display:block;font:700 2.3rem/1 var(--titulo)}.compra small{display:block;margin-top:4px;color:var(--laranja);font-size:1rem;font-weight:700}
+#cesta-vazia{margin-top:40px}
+#itens li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.6rem;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--fio);line-height:1.25}
+#itens b{text-align:right}
+.qtd{display:flex;align-items:center}.qtd span{min-width:1.6ch;text-align:center;font-weight:700}
+.qtd button{width:44px;height:44px;border:0;background:none;font-size:1.4rem;cursor:pointer}.qtd button:hover{background:var(--branco)}.qtd button:disabled{opacity:.4;cursor:not-allowed}
+.entrega{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+.entrega span{display:grid;place-items:center;min-height:48px;background:var(--branco);font-weight:700}
+.entrega label:hover span{background:var(--fio)}
+.entrega :checked+span{background:var(--tinta);color:var(--branco)}
+#frete{margin:12px 0}
+#andamento p{font-weight:700}#andamento p+p{margin-top:4px}
+#equipe h4{font-size:1.2rem}
+#equipe section+section{margin-top:28px}
+#equipe li{padding:12px 0;border-top:1px solid var(--fio)}
+#equipe section>.cheio{width:100%;margin-top:8px}
+#equipe li[data-feito=falta] p{text-decoration:line-through}
+#equipe li small{color:var(--verde);font-size:1rem;font-weight:700}#equipe [data-feito=falta] small{color:var(--laranja)}
+#equipe em{font-style:normal;font-weight:700;color:var(--verde)}
+.acoes{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:4px}
+.acoes .cheio{min-height:44px;padding:8px 16px}
+.acoes label{flex-basis:100%}
+.acoes input{width:9ch;min-height:44px;padding:0 8px;border:0;border-bottom:2px solid var(--verde);background:var(--branco);font-weight:700}
+footer{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:center;padding:28px var(--margem);background:var(--tinta);color:var(--branco)}
+footer p:first-child{max-width:64ch}
+footer a{display:inline-block;padding:12px 0;margin-right:28px}
+footer a:hover{text-decoration-thickness:3px}
+
+.sem-cena #cena{height:100svh}.sem-cena .palco,.sem-foto .foto{background:var(--salvia) url(loja-p.webp) 60% 50%/cover}.sem-cena :is(.palco canvas,.fala~.fala){display:none}.sem-cena .fala{opacity:1}
+/* sem WebGL2 a câmera não existe: as etiquetas viram uma lista sobre a foto parada */
+#alvos:not(.pronta){visibility:hidden}
+.sem-foto #alvos{visibility:visible;display:flex;flex-wrap:wrap;gap:8px;align-content:end;padding:20px 20px 88px}
+.sem-foto #alvos :is(button,.preco){position:static;display:block}.sem-foto #alvos button::before{content:none}
+@media (max-aspect-ratio:9/10),(max-width:900px){
+  .topo{gap:16px}.topo span:nth-child(2){font-size:.95rem}
+  .fala{top:13%;width:auto;right:var(--margem)}
+  .fala :is(h1,h2){font-size:clamp(2.6rem,12vw,5.6rem)}
+  .fala a{margin-top:16px}
+  .etiqueta,.etiqueta.direita{top:auto;bottom:20px;left:12px;right:12px;padding:20px}
+  .etiqueta :is(h1,h2){font-size:clamp(1.9rem,8.4vw,3.4rem)}
+  #loja{display:block}
+  .foto{position:relative;height:66svh;min-height:440px}
+  .lados{top:0;left:0}.setores{left:0;right:0;bottom:0;max-width:none}.setores span,.lados span{padding-inline:16px}
+  #ver-tudo{right:12px;bottom:12px}
+  .preco{padding:8px;max-width:132px}.preco b{font-size:.9rem;line-height:1.1}.preco small{font-size:1.05rem}
+  .painel{min-height:0;padding:24px 20px 40px}
+  #itens li{grid-template-columns:minmax(0,1fr) auto 4.9rem;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.cheio{transition:none}}

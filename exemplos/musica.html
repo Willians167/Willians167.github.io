@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <script>document.documentElement.classList.add("js")</script>
+    <title>Quinta Justa, escola de música (projeto conceitual)</title><meta name="description" content="Role a p&#xE1;gina e toque a Ode &#xE0; Alegria com a banda inteira. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quinta Justa, escola de m&#xFA;sica" />
+<meta property="og:description" content="Role a p&#xE1;gina e toque a Ode &#xE0; Alegria com a banda inteira. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:url" content="https://willians167.github.io/exemplos/musica" />
+<meta property="og:image" content="https://willians167.github.io/musica/previa.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E%E2%99%AF&display=swap">
+    <link rel="stylesheet" href="/musica/pagina.css?v=asphp05z6r" />
+    <script type="module" src="/js/musica.js?v=31r6l3hcim"></script></head>
+<body>
+
+
+<main><section id="cena" data-cena><div class="palco"><canvas role="img" aria-label="Uma sala de ensaio vazia, com violão, baixo, teclado, cajón e microfone em volta de um tapete vermelho. Os instrumentos se acendem um a um, a tarde vira noite e a sala vira palco"></canvas>
+            <header class="topo"><span class="marca">Quinta Justa</span><span>Projeto conceitual</span><button type="button" id="som" aria-pressed="false">Ligar o som</button></header>
+            <div class="fala direita" data-de="-1" data-ate=".06"><h1 id="titulo" tabindex="-1">A banda espera por você</h1><p>Ligue o som e role a página. Cada pedaço rolado toca uma nota.</p></div>
+            <div class="fala direita" data-de=".1" data-ate=".265"><h2>Um violão, duas cordas</h2><p>A primeira frase da Ode à Alegria cabe na segunda e na terceira corda.</p></div>
+            <div class="fala direita" data-de=".305" data-ate=".475"><h2>O baixo dá o chão</h2><p>Só a nota principal de cada acorde, no tempo certo.</p></div>
+            <div class="fala" data-de=".52" data-ate=".595"><h2>O teclado enche o acorde</h2><p>Três notas juntas onde antes havia uma.</p></div>
+            <div class="fala" data-de=".62" data-ate=".695"><h2>O cajón marca o passo</h2><p>Grave no meio, agudo na borda.</p></div>
+            <div class="fala" data-de=".73" data-ate=".81"><h2>Alguém canta</h2><p>É a mesma melodia do começo, agora com a banda.</p></div>
+            <div class="fala direita final" data-de=".92" data-ate="2"><h2>Noite de recital</h2><a class="cheio" href="#experimentar">Tocar um instrumento</a></div>
+            <svg id="partitura" aria-hidden="true"></svg></div></section>
+
+    <section id="experimentar" aria-labelledby="titulo-tocar"><h2 id="titulo-tocar" class="oculto">Toque um instrumento</h2>
+        <fieldset class="instrumentos"><legend class="oculto">Instrumento</legend><label><input type="radio" name="instrumento" value="violao" checked /><span>Viol&#xE3;o</span></label><label><input type="radio" name="instrumento" value="baixo" /><span>Baixo</span></label><label><input type="radio" name="instrumento" value="teclado" /><span>Teclado</span></label><label><input type="radio" name="instrumento" value="cajon" /><span>Caj&#xF3;n</span></label><label><input type="radio" name="instrumento" value="voz" /><span>Voz</span></label></fieldset>
+        <div class="tocar"><canvas id="perto" aria-hidden="true"></canvas>
+            <p id="dica" role="status"></p>
+            <div id="teclas" role="group" aria-label="Notas para tocar"></div></div>
+        <div class="papel"><div class="ficha" id="ficha"><h2 id="titulo-marcar" tabindex="-1"></h2>
+                <p class="linha"><label for="idade">Idade de quem vai tocar</label> <input id="idade" type="number" min="1" max="99" value="12" inputmode="numeric"></p>
+                <fieldset class="linha"><legend>Já toca alguma coisa?</legend>
+                    <label><input type="radio" name="toca" value="nao" checked><span>Não</span></label><label><input type="radio" name="toca" value="sim"><span>Sim</span></label></fieldset>
+                <fieldset class="linha"><legend>Tem o instrumento em casa?</legend>
+                    <label><input type="radio" name="tem" value="nao" checked><span>Não</span></label><label><input type="radio" name="tem" value="sim"><span>Sim</span></label></fieldset>
+                <p id="orientacao" role="status"></p></div>
+            <div><div id="escolher"><p id="com-quem"></p>
+                    <div class="semana" id="vagas" role="radiogroup" aria-label="Horários vagos da semana"></div>
+                    <button type="button" class="cheio" id="marcar" disabled></button></div>
+                <div id="marcada" hidden><h3 tabindex="-1">Aula marcada</h3><p></p><div class="acoes"><a class="cheio" href="#equipe">Ver do lado da escola</a><button type="button" class="simples" id="desmarcar">Desmarcar</button></div></div></div></div></section>
+
+    <section id="equipe" aria-labelledby="titulo-equipe"><header><h2 id="titulo-equipe">Do outro lado da porta</h2><p>A mesma semana, vista por quem cuida da escola. Toque numa aula para resolver falta, reposição ou visita.</p></header>
+        <p id="aviso" role="status"></p>
+        <fieldset class="salas"><legend class="oculto">Sala</legend><label><input type="radio" name="sala" value="Sala 1" checked /><span>Sala 1</span></label><label><input type="radio" name="sala" value="Sala 2" /><span>Sala 2</span></label><label><input type="radio" name="sala" value="Est&#xFA;dio" /><span>Est&#xFA;dio</span></label></fieldset>
+        <div id="aviso-encaixe" hidden><p></p><button type="button" class="simples" id="cancelar">Cancelar</button></div>
+        <div class="semana" id="grade" role="group" aria-label="Aulas da semana"></div>
+        <div id="detalhe" hidden></div>
+        <div class="listas"><div><h3 id="titulo-reposicoes" tabindex="-1">Reposições</h3><p>Quem avisa até a véspera ganha outra aula.</p><ul id="reposicoes"></ul><p id="sem-reposicao" hidden>Ninguém esperando reposição.</p></div>
+            <div><h3>Ordem do recital</h3><p id="duracao" role="status"></p><ol id="recital"></ol></div></div></section>
+
+    <footer><p>Escola, professores, alunos e horários são de demonstração. Nada é enviado nem cobrado. Música: Ode à Alegria, de Beethoven, em domínio público.</p>
+        <p><a id="repetir" href="#cena">Tocar de novo</a><a href="/">Ver outros exemplos</a></p></footer></main></body></html>

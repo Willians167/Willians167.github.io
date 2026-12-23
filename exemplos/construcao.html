@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <script>document.documentElement.classList.add("js")</script>
+    <title>Baldrame, materiais de construção (projeto conceitual)</title><meta name="description" content="Percorra os setores da loja, calcule o material da sua parede e veja o pedido chegar ao dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Baldrame, materiais de constru&#xE7;&#xE3;o" />
+<meta property="og:description" content="Percorra os setores da loja, calcule o material da sua parede e veja o pedido chegar ao dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:url" content="https://willians167.github.io/exemplos/construcao" />
+<meta property="og:image" content="https://willians167.github.io/construcao/previa.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+    <link rel="stylesheet" href="/construcao/pagina.css?v=jgipmrg7gf" />
+    <script type="module" src="/js/construcao.js?v=8wde8le6av"></script></head>
+<body>
+
+
+<main><section id="cena" data-cena><div class="palco"><canvas role="img" aria-label="Interior de uma loja de material de construção, com paredes azul-marinho e quatro setores emoldurados em madeira: básicos, tintas, ferramentas e acabamento. A câmera passa por cada um, e o pedido termina montado no balcão, com um carrinho de cimento e tijolo ao lado"></canvas>
+            <header class="topo"><span class="marca">Baldrame</span><span>Projeto conceitual</span><a href="#parede">Calcular<span> material</span></a></header>
+            <div class="letreiro abre" data-x="80" data-x-pe="560" data-h="850" data-entra="-1" data-sai=".085"><h1 id="titulo" tabindex="-1">Da fundação ao acabamento</h1></div>
+            <div class="letreiro" data-x="84" data-x-pe="92" data-h="690" data-entra=".09" data-sai=".235"><h2>Básicos</h2><p>Cimento, bloco, tubo e cabo na mesma prateleira.</p></div>
+            <div class="letreiro" data-x="408" data-x-pe="422" data-h="690" data-entra=".275" data-sai=".415"><h2>Tintas</h2><p>Latas do mesmo lote, para a cor não variar.</p></div>
+            <div class="letreiro" data-x="780" data-x-pe="782" data-h="690" data-entra=".455" data-sai=".6"><h2>Ferramentas</h2><p>Pegue na mão antes de levar.</p></div>
+            <div class="letreiro" data-x="930" data-x-pe="1128" data-h="690" data-entra=".645" data-sai=".785"><h2>Acabamento</h2><p>Lote e tonalidade conferidos na caixa.</p></div>
+            <div class="letreiro abre fim" data-x="80" data-x-pe="730" data-h="850" data-entra=".88" data-sai="2"><h2>Pedido no balcão</h2><a class="cheio" href="#parede">Calcular o meu</a></div></div></section>
+
+    <div class="atendimento"><div class="escolhas"><section id="parede" aria-labelledby="titulo-parede"><h2 id="titulo-parede">Quanto material vai na parede?</h2>
+                <p class="abertura">Puxe as bordas ou digite as medidas. A lista acompanha.</p>
+                <div class="prancha"><canvas id="desenho" role="img" aria-label="A sua parede em escala, com porta, janela e acabamento"></canvas>
+                    <span class="puxador" data-qual="largura" aria-hidden="true"></span><span class="puxador" data-qual="altura" aria-hidden="true"></span>
+                    <p class="cota larga"><label for="largura">Largura</label><input id="largura" type="number" min="1" max="12" step="0.1" value="6" inputmode="decimal"> m</p>
+                    <p class="cota alta"><label for="altura">Altura</label><input id="altura" type="number" min="1" max="4" step="0.1" value="2.8" inputmode="decimal"> m</p></div>
+                <p id="aviso-parede" role="status"></p>
+                <div class="ajustes"><div class="ajuste"><span>Portas</span><span class="contador"><button type="button" data-vao="portas" data-soma="-1" aria-label="Tirar uma porta">−</button><b id="portas" role="status">1</b><button type="button" data-vao="portas" data-soma="1" aria-label="P&#xF4;r uma porta">&#x2B;</button></span></div><div class="ajuste"><span>Janelas</span><span class="contador"><button type="button" data-vao="janelas" data-soma="-1" aria-label="Tirar uma janela">−</button><b id="janelas" role="status">1</b><button type="button" data-vao="janelas" data-soma="1" aria-label="P&#xF4;r uma janela">&#x2B;</button></span></div><fieldset class="ajuste"><legend>Bloco</legend>
+                        <label><input type="radio" name="bloco" value="9" checked><span>9 cm</span></label><label><input type="radio" name="bloco" value="14"><span>14 cm</span></label></fieldset>
+                    <fieldset class="ajuste"><legend>Reboco</legend>
+                        <label><input type="radio" name="lados" value="0"><span>Sem</span></label><label><input type="radio" name="lados" value="1"><span>1 lado</span></label><label><input type="radio" name="lados" value="2" checked><span>2 lados</span></label></fieldset></div>
+                <label class="pular"><input type="checkbox" id="sem-parede"> Não vou levantar parede, só quero comprar</label></section>
+
+            <section id="setores" aria-labelledby="titulo-setores"><h2 id="titulo-setores">O que mais falta?</h2>
+                <fieldset class="vaos"><legend class="oculto">Setor</legend><label><input type="radio" name="setor" value="basico" checked /><img src="/construcao/setor-basico.webp" alt width="610" height="1000" loading="lazy" /><span>B&#xE1;sicos</span></label><label><input type="radio" name="setor" value="tintas" /><img src="/construcao/setor-tintas.webp" alt width="610" height="1000" loading="lazy" /><span>Tintas</span></label><label><input type="radio" name="setor" value="ferramentas" /><img src="/construcao/setor-ferramentas.webp" alt width="610" height="1000" loading="lazy" /><span>Ferramentas</span></label><label><input type="radio" name="setor" value="acabamento" /><img src="/construcao/setor-acabamento.webp" alt width="610" height="1000" loading="lazy" /><span>Acabamento</span></label></fieldset>
+                <ul id="produtos"></ul></section></div>
+
+        <aside id="pedido" aria-labelledby="titulo-pedido"><div id="montar"><h2 id="titulo-pedido" tabindex="-1">Lista de material</h2>
+                <ul id="lista"></ul>
+                <p id="vazio" hidden>Nada na lista. Meça a parede ou escolha em um setor.</p>
+                <div id="fecho"><fieldset class="receber"><legend class="oculto">Como receber</legend>
+                        <label><input type="radio" name="receber" value="obra" checked><span>Entregar na obra</span></label><label><input type="radio" name="receber" value="balcao"><span>Retirar</span></label></fieldset>
+                    <p id="km-linha"><label for="km">Distância até a obra</label> <span><input id="km" type="number" min="1" max="60" value="8" inputmode="numeric"> km</span></p>
+                    <dl><div><dt>Peso</dt><dd id="peso"></dd></div><div><dt>Frete</dt><dd id="frete"></dd></div><div class="soma"><dt>Total</dt><dd id="total" aria-live="polite"></dd></div></dl>
+                    <p id="transporte"></p>
+                    <button type="button" class="cheio" id="fechar">Fechar pedido</button>
+                    <p id="validade"></p></div></div>
+            <div id="recibo" hidden><h3 tabindex="-1">Pedido recebido</h3><p></p><a class="cheio" href="#deposito">Ver no depósito</a><button type="button" class="simples" id="outro">Fazer outro pedido</button></div></aside></div>
+
+    <section id="deposito" aria-labelledby="titulo-deposito"><header><h2 id="titulo-deposito">Atrás do balcão</h2><p>O que a equipe vê: separar, resolver o que faltou e carregar na ordem certa.</p></header>
+        <p id="aviso-deposito" role="status"></p>
+        <div class="bancada"><div class="separacao"><h3>Separar</h3><div id="fila" role="group" aria-label="Pedidos"></div><div id="separar"></div></div>
+            <div class="expedicao"><h3>Caminhão das 13h</h3>
+                <div id="caminhao" aria-hidden="true"><img src="/construcao/caminhao.webp" alt width="1536" height="640" loading="lazy"><div id="carroceria"></div></div>
+                <p id="balanca" role="status"></p>
+                <ol id="paradas" aria-label="Ordem de entrega"></ol>
+                <p id="ordem"></p>
+                <div id="depois" hidden><h4>Segunda viagem</h4><ul id="segunda"></ul></div>
+                <h3>Orçamentos vencendo</h3>
+                <ul id="orcamentos"></ul></div></div></section>
+
+    <footer><p>Loja, preços, estoque e endereços são de demonstração. Nada é enviado nem cobrado. O consumo é uma estimativa por índices usuais de obra e não substitui o cálculo do responsável pela obra.</p>
+        <p><a id="repetir" href="#cena">Entrar de novo na loja</a><a href="/">Ver outros exemplos</a></p></footer></main></body></html>
