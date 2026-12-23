@@ -1,8 +1,8 @@
 export const VS = `#version 300 es
 in vec2 q;uniform vec4 R,V;out vec2 uv,im;
 void main(){uv=q;im=R.xy+q*R.zw;vec2 n=(im-V.xy)/V.zw;gl_Position=vec4(n.x*2.-1.,1.-n.y*2.,0,1);}`;
-const BASE = `#version 300 es
-precision highp float;in vec2 uv,im;out vec4 cor;uniform sampler2D T;uniform float t,anda,noite,plano;
+export const BASE = `#version 300 es
+precision highp float;in vec2 uv,im;out vec4 cor;uniform sampler2D T;uniform float t,anda,noite,plano,chuva;
 const vec2 FIM=vec2(778.,590.),TAM=vec2(1536.,1024.);
 // Avanço da câmera. No plano próximo, o que está longe do ponto de fuga está perto de nós e cresce mais; o horizonte quase não muda.
 vec2 origem(vec2 p){vec2 d=p-FIM;float r=pow(pow(abs(d.x),4.)+pow(abs(d.y),4.),.25);return FIM+d/(1.+anda*(.12+.0026*r*plano));}
@@ -18,11 +18,13 @@ vec2 e=1.1/TAM;vec3 b=(texture(T,u+vec2(e.x,0)).rgb+texture(T,u-vec2(e.x,0)).rgb
 c=clamp(c+(c-b)*(.35+anda*1.3)*step(.99,o.a),0.,1.);
 vec3 k=escurecer(c,p.y);float ceu=smoothstep(400.,300.,p.y)*(1.-plano);
 // estrelas no céu limpo
-vec2 g=floor(im/9.);float s=step(.9955,h1(g))*smoothstep(1.7,.4,length(fract(im/9.)*9.-4.5));k+=vec3(.9,.85,.75)*s*ceu*smoothstep(.75,1.,noite)*(.65+.35*sin(t*1.6+h1(g+3.)*40.));
+vec2 g=floor(im/9.);float s=step(.9955,h1(g))*smoothstep(1.7,.4,length(fract(im/9.)*9.-4.5));k+=vec3(.9,.85,.75)*s*ceu*(1.-chuva)*smoothstep(.75,1.,noite)*(.65+.35*sin(t*1.6+h1(g+3.)*40.));
 // o sol vira lua
 float d=length(p-vec2(1039.,389.)),disco=smoothstep(72.,68.,d)*smoothstep(.55,.8,c.g)*smoothstep(424.,410.,p.y)*(1.-plano);
 k=mix(k,mix(c,vec3(1.,.95,.82),.85),disco*smoothstep(.2,1.,noite));
 k+=vec3(.55,.40,.42)*exp(-max(0.,d-68.)/60.)*(1.-disco)*.45*smoothstep(.4,1.,noite)*smoothstep(470.,400.,p.y)*(1.-plano);
+// nuvem de chuva: fecha o céu e vela a lua
+k=mix(k,mix(vec3(.062,.062,.19),vec3(.15,.10,.27),smoothstep(0.,400.,p.y)),chuva*ceu*(.72-.24*disco));k*=1.-.12*chuva;
 cor=vec4(clamp(k,0.,1.)*o.a,o.a);}`;
 export const LUZES = BASE + `
 void main(){vec2 p=origem(im),u=p/TAM;float l=texture(T,u).r,halo=textureLod(T,u,3.).r*.55+textureLod(T,u,4.6).r*.7;

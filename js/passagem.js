@@ -1,6 +1,6 @@
 const passagem = document.querySelector('.passagem');
 if (passagem && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const quadro = passagem.querySelector('.quadro'), partes = [...passagem.querySelectorAll('h2,p,dl div,a')];
+    const quadro = passagem.querySelector('.quadro'), partes = [...passagem.querySelectorAll('h2,li,p,a')];
     let fim = [0, 0, 0];
     const medir = () => {
         const nomes = ['--a', '--b', '--c'];
