@@ -119,6 +119,7 @@ export function iniciarEstudio() {
     for (const b of estudio.querySelectorAll('.comodo'))
         b.addEventListener('click', () => {
             const v = b.dataset.vaga, l = OPCOES[v];
+            achar('input[name=parte][value=comodos]').checked = true;
             trocar(v, l[(l.indexOf(programa[v]) + 1) % l.length]);
         });
     for (const v of ['q2', 'q3'])

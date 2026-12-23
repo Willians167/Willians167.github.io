@@ -158,6 +158,40 @@ footer a:hover{text-decoration-thickness:3px}
   #grade small{font-size:.9rem}
   .salas{gap:24px}
 }
+.partes{display:none}
+@media (max-width:640px){
+  /* os cinco instrumentos cabem na largura, sem corte */
+  .instrumentos{gap:4px;padding:20px 16px 8px;justify-content:space-between;mask-image:none}
+  .instrumentos span{display:grid;place-items:center;min-width:44px;min-height:48px;padding:0;font-size:clamp(1.35rem,6.9vw,2.8rem)}
+  .instrumentos :checked+span{box-shadow:inset 0 -4px var(--luz)}
+  .tocar{height:64svh}
+  #teclas button{min-height:76px;padding:10px 2px;font-size:1.25rem}
+  #teclas[data-quem=violao] button:last-child{flex:1.35;font-size:1.05rem}
+  @media (max-width:350px){.instrumentos{gap:0;padding-inline:10px}#teclas[data-quem=violao] button:last-child{flex:1;font-size:.95rem}}
+  .papel{gap:20px;padding:36px 16px 44px}
+  .papel h2{margin-bottom:16px;font-size:clamp(2.1rem,10vw,3.4rem)}
+  .linha{min-height:50px}
+  #orientacao{min-height:0;padding-top:14px}
+  #com-quem{margin-bottom:12px}
+  /* linhas mais juntas: a semana volta a parecer uma pauta */
+  .casa{height:44px}
+  .hora{padding-bottom:2px}
+  #marcar{margin-top:16px}
+  #equipe{padding:44px 16px 48px}
+  #equipe header{gap:10px;margin-bottom:20px}
+  .partes{display:grid;grid-template-columns:auto auto auto;margin:0 -16px 20px;background:var(--papel);color:var(--tinta)}
+  .partes span{display:grid;place-items:center;min-height:52px;font-weight:700}
+  .partes :checked+span{background:var(--luz)}
+  .partes label:has(:focus-visible){outline-offset:-3px}
+  #equipe:not(:has([name=parte][value=aulas]:checked)) :is(.salas,#aviso-encaixe,#grade,#detalhe),
+  #equipe:not(:has([name=parte][value=reposicoes]:checked)) .listas>div:first-child,
+  #equipe:not(:has([name=parte][value=recital]:checked)) .listas>div:last-child,
+  #equipe:has([name=parte][value=aulas]:checked) .listas{display:none}
+  .salas{margin-bottom:12px}
+  #grade .casa{height:62px}
+  .listas{margin-top:0}.listas h3{font-size:2.2rem;margin-bottom:6px}
+  .listas ul,.listas ol{margin-top:12px}.listas li{min-height:60px;padding:8px 0}
+}
 .pular{display:none}
 @media (pointer:coarse){.js .fala:first-of-type{opacity:1}#cena{height:760vh}
   .pular{display:block;position:absolute;z-index:2;right:12px;bottom:calc(var(--sobra) + 148px);padding:12px 16px;background:var(--noite);color:var(--papel);font-weight:700;line-height:1.2}}

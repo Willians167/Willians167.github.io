@@ -130,6 +130,17 @@ footer a:hover{text-decoration-thickness:3px}
   .painel{min-height:0;padding:24px 20px 40px}
   #itens li{grid-template-columns:minmax(0,1fr) auto 4.9rem;gap:8px}
 }
+@media (max-width:640px){
+  /* preço e botão acompanham a escolha, sem precisar rolar até eles */
+  .foto{height:60svh;min-height:400px}
+  .painel{padding-top:16px}
+  .pet{margin-bottom:18px;padding-bottom:12px;line-height:2.1}
+  #opcoes{margin-top:14px}
+  #conselho{min-height:2.9em;margin-top:14px}
+  #cliente>.compra{position:sticky;z-index:4;bottom:0;margin:8px -20px 0;padding:10px 20px;border-top:1px solid var(--fio);background:var(--parede)}
+  #cesta-vazia{margin-top:14px}
+  .painel h3{margin-top:28px}
+}
 @media (pointer:coarse){.js .fala:first-of-type{opacity:1}#cena{height:760vh}#peso,#pescoco{min-height:44px}}
 @media (max-width:480px){.topo{display:grid;grid-template-columns:1fr auto;gap:0 16px}.topo span:nth-child(2){grid-area:2/1;line-height:1.1}.topo a{grid-area:1/2/3}}
 /* celular deitado */

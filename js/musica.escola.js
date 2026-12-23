@@ -217,6 +217,7 @@ export function iniciarEscola() {
         b.disabled = !v;
         b.textContent = v ? `Marcar ${DIAS[v[0]]}, ${v[1]}h` : 'Escolha um horário';
     }
+    const abrir = (parte) => { achar(`input[name=parte][value=${parte}]`).checked = true; };
     function desenharGrade() {
         const sala = marcado('sala');
         achar('#aviso-encaixe').hidden = !encaixe;
@@ -236,6 +237,7 @@ export function iniciarEscola() {
                     escolhida = null;
                     achar(`input[name=sala][value="${s}"]`).checked = true;
                     atualizar();
+                    abrir('reposicoes');
                     achar('#titulo-reposicoes').focus();
                 });
                 b.append(criar('span', '', 'nota vazia'), criar('small', s));
@@ -261,7 +263,7 @@ export function iniciarEscola() {
         if (x.falta)
             return;
         const tirar = (y) => { aulas = aulas.filter(z => z !== y); reposicoes.push({ aluno: y.aluno, instr: y.instr, era: quando(y) }); };
-        const fim = (t) => { escolhida = null; avisar(t); atualizar(); achar('#titulo-reposicoes').focus(); };
+        const fim = (t) => { escolhida = null; avisar(t); atualizar(); abrir('reposicoes'); achar('#titulo-reposicoes').focus(); };
         if (x.tipo === 'experimental')
             acoes.append(botao('Virou aluno', 'cheio', () => { x.tipo = 'aula'; avisar(`${x.aluno} fica com o horário toda ${DIAS[x.dia]}.`); atualizar(); }), botao('Não vai seguir', 'simples', () => { aulas = aulas.filter(z => z !== x); fim('Horário liberado para outra pessoa.'); }));
         else
@@ -276,7 +278,7 @@ export function iniciarEscola() {
         achar('#reposicoes').replaceChildren(...reposicoes.map(r => {
             const li = criar('li'), t = criar('p'), vagas = DIAS.reduce((s, _, d) => s + HORAS.filter(h => vaga(r.instr, d, h)).length, 0);
             t.append(criar('b', r.aluno), `, ${NOMES[r.instr].toLowerCase()}. Era ${r.era}.`);
-            const b = botao(vagas ? 'Encaixar' : 'Sem horário nesta semana', 'simples', () => { encaixe = r; atualizar(); achar('#grade').scrollIntoView({ block: 'center' }); achar('#cancelar').focus({ preventScroll: true }); });
+            const b = botao(vagas ? 'Encaixar' : 'Sem horário nesta semana', 'simples', () => { encaixe = r; atualizar(); abrir('aulas'); achar('#grade').scrollIntoView({ block: 'center' }); achar('#cancelar').focus({ preventScroll: true }); });
             b.disabled = !vagas;
             li.append(t, b);
             return li;
@@ -329,7 +331,7 @@ export function iniciarEscola() {
         escolhida = null; atualizar(); achar('#titulo-marcar').focus(); });
     for (const r of document.querySelectorAll('input[name=sala]'))
         r.addEventListener('change', () => { escolhida = null; desenharGrade(); });
-    achar('#cancelar').addEventListener('click', () => { encaixe = null; atualizar(); achar('#titulo-reposicoes').focus(); });
+    achar('#cancelar').addEventListener('click', () => { encaixe = null; atualizar(); abrir('reposicoes'); achar('#titulo-reposicoes').focus(); });
     montarTeclas();
     atualizar();
     new IntersectionObserver((e, o) => {

@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Saira:wght@300;400;500&display=swap">
-    <link rel="stylesheet" href="/arquitetura/pagina.css?v=ixns0td4g8" />
+    <link rel="stylesheet" href="/arquitetura/pagina.css?v=5o5lr7uncx" />
     <script type="module" src="/js/arquitetura.js?v=8kkvtrryru"></script></head>
 <body>
 
@@ -40,13 +40,19 @@
                 <label><input type="radio" name="visao" value="cliente" checked><span>Cliente</span></label>
                 <label><input type="radio" name="visao" value="estudio"><span>Estúdio <b id="novas"></b></span></label></fieldset></header>
 
-        <div class="mesa"><div class="painel so-cliente"><fieldset class="lista"><legend>Quem vai morar</legend>
+        <fieldset class="partes so-cliente"><legend>O que ajustar</legend>
+            <label><input type="radio" name="parte" value="familia" checked><span>Família</span></label>
+            <label><input type="radio" name="parte" value="comodos"><span>Cômodos</span></label>
+            <label><input type="radio" name="parte" value="terreno"><span>Terreno</span></label>
+            <label><input type="radio" name="parte" value="sol"><span>Sol</span></label></fieldset>
+
+        <div class="mesa"><div class="painel so-cliente"><fieldset class="lista" data-parte="familia"><legend>Quem vai morar</legend>
                     <label><input type="radio" name="familia" value="casal" checked><span>Casal</span></label>
                     <label><input type="radio" name="familia" value="bebe"><span>Casal e bebê</span></label>
                     <label><input type="radio" name="familia" value="filhos"><span>Casal e dois filhos</span></label>
                     <label><input type="radio" name="familia" value="bebe-filhos"><span>Casal, bebê e dois filhos</span></label></fieldset>
-                <label class="marcar"><input type="checkbox" id="trabalha"><span>Alguém trabalha em casa</span></label>
-                <div class="usos"><label for="uso-q2">Cômodo do meio</label>
+                <label class="marcar" data-parte="familia"><input type="checkbox" id="trabalha"><span>Alguém trabalha em casa</span></label>
+                <div class="usos" data-parte="comodos"><label for="uso-q2">Cômodo do meio</label>
                     <select id="uso-q2"><option value="solteiro">Quarto de solteiro</option><option value="bebe">Quarto do beb&#xEA;</option><option value="escritorio">Escrit&#xF3;rio</option><option value="patio">P&#xE1;tio com jardim</option></select>
                     <label for="uso-q3">Cômodo do canto</label>
                     <select id="uso-q3"><option value="hospedes">Quarto de h&#xF3;spedes</option><option value="criancas">Quarto das crian&#xE7;as</option><option value="escritorio">Escrit&#xF3;rio</option><option value="patio">P&#xE1;tio com jardim</option></select></div>
@@ -77,17 +83,17 @@
             <p class="dica so-cliente">Toque no quarto do meio ou no do canto para trocar o uso.<span class="arraste"> Arraste para ver a maquete inteira.</span></p>
             <p class="dica so-estudio">A maquete mostra o último programa que o cliente enviou.</p></div>
 
-        <div class="lote"><fieldset class="lista"><legend>Tamanho do terreno</legend>
+        <div class="lote"><fieldset class="lista" data-parte="terreno"><legend>Tamanho do terreno</legend>
                 <label><input type="radio" name="terreno" value="10x25"><span>10 x 25 m</span></label>
                 <label><input type="radio" name="terreno" value="12x30" checked><span>12 x 30 m</span></label>
                 <label><input type="radio" name="terreno" value="15x30"><span>15 x 30 m</span></label></fieldset>
-            <p id="recuo"></p>
-            <fieldset class="lista"><legend>Para onde os quartos olham</legend>
+            <p id="recuo" data-parte="terreno"></p>
+            <fieldset class="lista" data-parte="sol"><legend>Para onde os quartos olham</legend>
                 <label><input type="radio" name="sol" value="leste" checked><span>Leste</span></label>
                 <label><input type="radio" name="sol" value="norte"><span>Norte</span></label>
                 <label><input type="radio" name="sol" value="sul"><span>Sul</span></label>
                 <label><input type="radio" name="sol" value="oeste"><span>Oeste</span></label></fieldset>
-            <p id="insolacao"></p></div>
+            <p id="insolacao" data-parte="sol"></p></div>
 
         <h3 class="so-cliente">O que você recebe em cada etapa</h3>
         <h3 class="so-estudio">Etapas do contrato</h3>
@@ -103,7 +109,7 @@
             <a id="repetir" class="botao" href="#cena">Construir de novo</a>
             <a class="elo" href="/">Ver outros exemplos</a></div></section>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="/passagem/passagem.css?v=gpyns43ft2" />
+<link rel="stylesheet" href="/passagem/passagem.css?v=7gx7dej5x3" />
 <section class="passagem" id="skills" aria-labelledby="titulo-passagem" style="--chao:#0b192a"><div class="quadro"><picture class="linhas-de"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/arquitetura-topo-linhas.webp" width="780" height="1688" />
         <img src="/passagem/arquitetura-linhas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
         <picture class="linhas-para"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/petshop-base-linhas.webp" width="780" height="1688" />
@@ -117,4 +123,4 @@
             <p>Sou Willians Costa, desenvolvedor .NET full stack. Esta p&#xE1;gina &#xE9; a fachada. No sistema completo, a estrutura vem antes da parede.</p>
             <dl><div><dt>Nesta p&#xE1;gina</dt><dd>Blazor, C#, TypeScript, WebGL</dd></div><div><dt>Para separar regra, tela e banco</dt><dd>Clean Architecture</dd></div><div><dt>Para guardar cada revis&#xE3;o</dt><dd>SQL Server, EF Core</dd></div><div><dt>Para ampliar sem demolir</dt><dd>Microsservi&#xE7;os</dd></div></dl>
             <a href="/exemplos/petshop">Entrar no petshop</a></div></div></section>
-<script type="module" src="/js/passagem.js?v=cmx39tf5x7"></script></main></body></html>
+<script type="module" src="/js/passagem.js?v=syotd7wlpm"></script></main></body></html>
