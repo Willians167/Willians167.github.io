@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://willians167.github.io/sitemap.xml

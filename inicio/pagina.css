@@ -83,11 +83,51 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
   .faixas:has(.faixa:nth-child(n+2).aberta) .faixa:nth-child(1) .texto{left:2vw;max-width:12%}
 }
 
-.processo{background:var(--papel);padding:clamp(72px,10vw,150px) var(--margem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.processo h2{font-size:clamp(2.2rem,4.6vw,4.8rem);position:sticky;top:48px}
-.processo ol{padding:0;list-style:none;display:grid;gap:clamp(36px,4vw,60px)}
-.processo h3{font-size:clamp(1.5rem,2.3vw,2.2rem);color:var(--magenta)}
-.processo p{margin-top:10px;max-width:46ch;font-size:1.2rem}
+/* como eu trabalho: a palavra "parede" cai sempre no mesmo eixo, da conversa ao código */
+.processo{--loja:linear-gradient(#0d162bd9,#0d162bd9),url(/passagem/construcao-linhas.webp);position:relative;overflow:hidden;min-height:100svh;display:grid;align-content:center;padding:clamp(48px,8vh,96px) 0;background:var(--papel)}
+.processo::before{content:"";position:absolute;inset:0;background:var(--loja) 50% 50%/cover;clip-path:polygon(50% 0,100% 0,100% 100%,44% 100%)}
+.processo>*{position:relative}
+.processo header{width:49%;margin-bottom:clamp(28px,5.4vh,60px);padding-left:var(--margem)}
+.processo h2{font-size:clamp(2rem,3.7vw,4.6rem);line-height:1.06;white-space:nowrap}
+.processo header p{margin-top:12px;font-size:clamp(1.1rem,1.45vw,1.6rem);line-height:1.35}
+.processo ol{padding:0;list-style:none}
+.processo li{display:grid;grid-template-columns:44% 56%;align-items:start;min-height:clamp(112px,16vh,180px)}
+.passo{max-width:calc(var(--margem) + 31em);padding-left:var(--margem)}
+.passo h3{color:var(--magenta);font-size:clamp(1.3rem,1.75vw,2.1rem);line-height:1.06}
+.passo p{margin-top:7px;font-size:clamp(1rem,1.18vw,1.35rem);line-height:1.42;text-wrap:pretty}
+.exemplo{display:grid;grid-template-columns:51% 49%;align-items:last baseline;padding-right:var(--margem);color:var(--papel);font-size:clamp(1.05rem,1.45vw,1.7rem);line-height:1.25}
+.exemplo>:first-child{padding-right:.45em;text-align:right}
+.exemplo b{color:var(--ceu);font:400 1.5em/1 var(--titulo)}
+.exemplo small{display:block;margin-top:8px;color:#c9d6ea;font-size:max(.78em,.86rem);line-height:1.35}
+.exemplo:has(small){align-items:baseline}
+.codigo{font-family:ui-monospace,Consolas,monospace}.codigo>:first-child{padding-right:0}
+.seta{display:flex;align-items:baseline;gap:.6em}.seta svg{flex:none;align-self:flex-start;width:2em;margin:.55em 0 0 .1em;color:var(--ceu)}
+.origem{position:absolute!important;right:var(--margem);bottom:22px;color:#c9d6ea;font-size:.95rem}
+@media(max-width:1100px){
+  .exemplo{grid-template-columns:46% 54%;font-size:1rem;text-wrap:balance}.exemplo>:first-child{justify-self:end;max-width:10.5em;font-size:.95rem}
+  .seta{gap:.4em}.seta svg{width:1.4em}
+}
+/* tela em pé ou estreita: cada exemplo vem logo abaixo do seu passo */
+@media(max-aspect-ratio:1/1),(max-width:820px){
+  .processo{display:block;min-height:0;padding:52px 0 0}.processo::before{display:none}
+  .processo header{width:auto;margin-bottom:8px;padding:0 20px}.processo h2{font-size:min(9.8vw,4.6rem);white-space:normal}.processo header p{margin-top:max(8px,2vw);font-size:clamp(1.1rem,2.7vw,1.6rem);text-wrap:balance}
+  .processo li{display:block}.passo{max-width:38em;padding:26px 20px 18px}.passo h3{font-size:min(6.1vw,2.4rem)}.passo p{margin-top:max(7px,1.3vw);font-size:clamp(1.06rem,2.6vw,1.35rem)}
+  .exemplo{grid-template-columns:auto 1fr;align-content:center;min-height:92px;padding:20px;background:var(--loja) 40% 50%/cover;font-size:clamp(1.06rem,2.9vw,1.6rem)}
+  .exemplo>:first-child{justify-self:start;max-width:none;font-size:inherit;text-align:left}
+  .seta{gap:.45em}.seta svg{width:1.5em}
+  .origem{position:static!important;padding:16px 20px 30px;color:inherit;text-wrap:balance}
+}
+@media(max-width:480px){.ligado{grid-template-columns:1fr;row-gap:4px}}
+@media(max-width:380px){.exemplo:not(:has(small)){display:block}.exemplo:not(:has(small))>:first-child{padding-right:0}}
+
+/* contato: a cidade amanhece depois da chuva */
+.contato{--pe:92px;position:relative;height:calc(100svh - var(--pe));min-height:290px;overflow:hidden;background:#7ae9e6}
+.contato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.convite{position:absolute;left:var(--margem);top:clamp(24px,6.4vh,64px)}
+.convite h2{font-size:clamp(2rem,3.9vw,5rem)}
+.convite .acoes{margin-top:24px}
+.rodape{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px 40px;padding:20px var(--margem);background:var(--tinta);color:var(--papel);font-size:1rem;line-height:1.4}
+.rodape a{padding:8px 0;color:var(--ceu);font-weight:700;white-space:nowrap}
 
 /* tela em pé: faixas deitadas, uma sobre a outra */
 @media(max-aspect-ratio:1/1){
@@ -117,13 +157,15 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
   .faixa::after{top:calc(var(--n)*var(--alta) - 12px);bottom:auto;height:calc(var(--alta) + 26px);background:linear-gradient(90deg,color-mix(in srgb,var(--chao) 88%,transparent),color-mix(in srgb,var(--chao) 70%,transparent) 62%,transparent)}
   .faixa:nth-child(n) .texto{left:20px;right:20px;top:calc((var(--n) + .5)*var(--alta));bottom:auto;width:auto;max-width:none;translate:0 -50%}
   .faixa strong{font-size:clamp(1.35rem,5.6vw,2.6rem)}
-  .processo{grid-template-columns:minmax(0,1fr)}.processo h2{position:static}
+  .contato{--pe:170px}.convite{right:20px;top:26px}.convite h2{font-size:min(11.4vw,5rem)}.convite .acoes{margin-top:14px;gap:10px}
+  .rodape{display:block;min-height:170px;padding:18px 20px}.rodape p+p{margin-top:4px}.rodape a{display:inline-block;margin-top:2px}
 }
 /* celular deitado */
 @media(min-aspect-ratio:1/1) and (max-height:500px){
   .foto{width:84px}.nome h1{font-size:2rem}.frase{margin-top:8px;font-size:1.05rem}.acoes{margin-top:8px}.acoes .botao{padding:12px 18px}
   .skills h2{top:20px;font-size:1.9rem}.lista{top:96px}.lista ul{margin-top:8px;gap:6px}
   .faixas{height:320px;min-height:0}
+  .convite .acoes{margin-top:12px}
 }
 @media(pointer:coarse){
   .js .palco>.eu{opacity:1}.abertura{height:660vh}
