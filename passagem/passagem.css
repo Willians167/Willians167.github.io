@@ -8,6 +8,8 @@
 .passagem .linhas-para{clip-path:polygon(var(--b) 0,106% 0,106% 100%,calc(var(--b) - 6%) 100%)}
 .passagem .cor-para{clip-path:polygon(var(--c) 0,106% 0,106% 100%,calc(var(--c) - 6%) 100%)}
 .passagem.anima :is(.cor-de,.linhas-para,.cor-para){will-change:clip-path}
+/* a sala da advocacia tem o assunto no meio: na chegada, ela anda para a direita para a sacola aparecer */
+.passagem :is(.linhas-para,.cor-para) img[src*=advocacia]{translate:33% 0}
 .passagem .veu{opacity:var(--ve);background:linear-gradient(96deg,transparent 22%,color-mix(in srgb,var(--chao) 74%,transparent) 31%,color-mix(in srgb,var(--chao) 82%,transparent) 55%,transparent 73%)}
 .passagem .dizer{position:absolute;left:29%;top:50%;translate:0 -50%;width:min(48%,760px)}
 .passagem h2{margin:0;color:#ffc531;font:400 min(1.9vw,3.4vh)/1.1 "Dela Gothic One",Impact,sans-serif;letter-spacing:0;text-transform:none;max-width:none}
@@ -22,7 +24,7 @@
 .passagem.anima :is(h2,p,li,a){opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .2s}
 .passagem.anima .veio{opacity:1;transform:none}
 @media (max-aspect-ratio:1/1){
-  .passagem{--a:21%;--b:76%;--c:87%}
+  .passagem{--a:21%;--b:76%;--c:87%}.passagem :is(.linhas-para,.cor-para) img[src*=advocacia]{translate:none}
   .passagem.anima{height:210vh}
   .passagem .cor-de{clip-path:polygon(0 0,100% 0,100% calc(var(--a) - 6%),0 var(--a))}
   .passagem .linhas-para{clip-path:polygon(0 var(--b),100% calc(var(--b) - 6%),100% 106%,0 106%)}
