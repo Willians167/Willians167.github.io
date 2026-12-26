@@ -1,38 +1,80 @@
-import { Pintor, entre, limitar } from './nucleo.js';
-const LARGURA = 1536, ALTURA = 864;
-export const ORDEM = ['violao', 'baixo', 'teclado', 'cajon', 'voz'];
-const LUZ = { violao: [205, 560], baixo: [470, 540], teclado: [1165, 500], cajon: [1335, 745], voz: [795, 400] };
-const VS = `#version 300 es
-in vec2 q;uniform vec4 V;out vec2 p;void main(){p=V.xy+q*V.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0,1);}`;
-const FS = `#version 300 es
-precision highp float;in vec2 p;out vec4 cor;uniform sampler2D T;uniform vec3 L[5],F;uniform float t,alfa,base,ganho,vio,bai;
-vec2 corda(vec2 a,vec2 b,float larga,float cordas,float forca){vec2 d=b-a;float c=length(d);d/=c;vec2 n=vec2(-d.y,d.x),r=p-a;float s=dot(r,d)/c,l=dot(r,n)/larga;
-if(s<0.||s>1.||abs(l)>1.)return vec2(0);return n*sin(3.1416*s)*sin(t*61.+floor((l*.5+.5)*cordas)*2.4)*forca*(1.-smoothstep(.8,1.,abs(l)));}
-void main(){vec2 u=p+corda(vec2(167,451),vec2(235,624),5.5,6.,vio)+corda(vec2(459,418),vec2(471,610),4.5,4.,bai);
-vec3 c=texture(T,u/vec2(${LARGURA},${ALTURA})).rgb;float k=0.;for(int i=0;i<5;i++){vec2 e=(p-L[i].xy)/F[i<2?0:1];k+=L[i].z*exp(-dot(e,e)*2.2);}
-c=c*(base+k*ganho*vec3(1.12,.96,.74));c=c/(1.+max(max(c.r,max(c.g,c.b))-.92,0.));cor=vec4(c,1)*alfa;}`;
-export function recorte(prop, x, y, h, fx, fy) {
-    let w = h * prop;
-    if (w > LARGURA) {
-        w = LARGURA;
-        h = w / prop;
-    }
-    return [limitar(x - fx * w, 0, LARGURA - w), limitar(y - fy * h, 0, ALTURA - h), w, h];
-}
-export function entreVistas(a, b, t) {
-    const w = Math.exp(entre(Math.log(a[2]), Math.log(b[2]), t)), k = Math.abs(a[2] - b[2]) < 1 ? t : (w - a[2]) / (b[2] - a[2]);
-    return [entre(a[0], b[0], k), entre(a[1], b[1], k), w, w * a[3] / a[2]];
-}
-export async function abrirSala(gl, comNoite = true) {
-    const pintor = new Pintor(gl, VS, { sala: FS }), fim = innerWidth < 700 ? '-p' : '';
-    const [dia, noite] = await Promise.all([pintor.carregar(`/musica/dia${fim}.webp`), comNoite ? pintor.carregar(`/musica/noite${fim}.webp`) : null]);
-    return (V, q) => {
-        const tr = q.tremor ?? {}, comum = { F: [175, 195, 0], t: q.t, vio: tr.violao ?? 0, bai: tr.baixo ?? 0 };
-        const L = ORDEM.flatMap(n => [LUZ[n][0], LUZ[n][1], q.luzes[n] ?? 0]);
-        gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-        const passar = (foto, alfa, base, ganho) => pintor.pintar('sala', foto, [0, 0, 1, 1], V, { ...comum, 'L[0]': L, alfa, base, ganho });
-        passar(dia, 1, 1 - q.penumbra, .55 + q.penumbra * .5);
-        if (noite && q.noite > .002)
-            passar(noite, q.noite, 1, 1.9);
+import { Pintor, entre, faixa, suave } from './nucleo.js';
+import { SALA, VIOLINOS, camera } from './musica.camera.js';
+const VERTICE = `#version 300 es
+in vec2 q;uniform vec4 R,V;out vec2 uv,w;
+void main(){uv=q;w=R.xy+q*R.zw;vec2 c=(w-V.xy)/V.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.);}`;
+const INICIO = `#version 300 es
+precision highp float;in vec2 uv,w;uniform sampler2D foto;out vec4 cor;`;
+const SHADERS = {
+    foto: `${INICIO}uniform float forca;uniform vec3 luz;void main(){vec4 c=texture(foto,uv);cor=vec4(c.rgb*luz,c.a)*forca;}`,
+    brilho: `${INICIO}uniform float forca;void main(){cor=vec4(texture(foto,uv).rgb*forca,0.);}`,
+    parede: `${INICIO}uniform float frase,tamanhos,ate;void main(){cor=texture(foto,uv)*(w.y<420.?frase:tamanhos*(1.-smoothstep(ate-14.,ate+14.,w.x)));}`,
+    giz: `${INICIO}uniform float ate,apaga,resto,largura,borra;uniform vec3 luz;
+void main(){
+  if(uv.y>.965)discard;
+  vec2 lugar=vec2(uv.x,uv.y*.5),s=(w-vec2(436.,130.))/.34+vec2(74.,72.);
+  float vez=textureLod(foto,lugar+vec2(0.,.5),0.).r*1.02;
+  vec4 c=texture(foto,lugar)*smoothstep(vez,vez+.015,ate*1.015);
+  if(apaga>0.){
+    // a mão vai e volta com o apagador: a beirada é um ziguezague que anda para a direita
+    float k=(s.y-100.)/98.,i=floor(k),f=k-i,impar=mod(i,2.);
+    float x=130.+apaga*1700.+(1.-f)*(1.-f)*(impar*40.-20.)+2.*f*(1.-f)*(impar*180.-90.)+f*f*(20.-impar*40.);
+    c*=apaga<1.?smoothstep(x-6.,x+10.,s.x):0.;
+    vec4 p=vec4(0.);float soma=0.;
+    for(int n=-3;n<=3;n++){float g=exp(-float(n*n)*.22);p+=g*textureLod(foto,vec2(uv.x+float(n)*18./largura,min(lugar.y,.47)),borra);soma+=g;}
+    c+=p/soma*resto*.3*(1.-c.a);
+  }
+  cor=vec4(c.rgb*luz,c.a);
+}`,
+};
+const LOUSA = [436, 130, 563, 291.7], EM_PE = [614.84, 130, 200.6, 291.7], INTEIRA = [0, 0, SALA.largura, SALA.altura], PAREDE = [1040, 236, 360, 216];
+const LOUSAS = ['ola', 'ode', 'acordes', 'recital'];
+export async function abrirSala(gl, emPeAgora, aoChegar) {
+    const pintor = new Pintor(gl, VERTICE, SHADERS), fotos = {}, pedidas = new Set();
+    const trazer = async (...nomes) => {
+        await Promise.all(nomes.filter(n => !pedidas.has(n)).map(async (n) => {
+            pedidas.add(n);
+            fotos[n] = await pintor.carregar(`/musica/${n}.webp`);
+            aoChegar();
+        }));
+    };
+    const giz = (nome, emPe) => `giz-${nome}${emPe ? '-p' : ''}`;
+    const pintar = (shader, nome, onde, V, valores = {}) => { const foto = fotos[nome]; if (foto)
+        pintor.pintar(shader, foto, onde, V, valores); };
+    await trazer('manha', 'lousa', 'violino', giz('ola', emPeAgora()));
+    void trazer(giz('ode', emPeAgora()), 'parede').then(() => trazer('tarde', giz('acordes', emPeAgora()))).then(() => trazer('noite', 'lampadas', giz('recital', emPeAgora())));
+    return {
+        pintar(p, largo, alto) {
+            const emPe = largo < alto, V = camera(p, largo, alto), tarde = suave(.42, .5, p), noite = suave(.8, .9, p), branco = [1, 1, 1];
+            if (!pedidas.has(giz('ola', emPe)))
+                void trazer(...LOUSAS.map(n => giz(n, emPe)));
+            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+            if (tarde < 1 || !fotos.tarde)
+                pintar('foto', 'manha', INTEIRA, V, { forca: 1, luz: branco });
+            if (tarde > 0 && (noite < 1 || !fotos.noite))
+                pintar('foto', 'tarde', INTEIRA, V, { forca: tarde, luz: branco });
+            if (noite > 0)
+                pintar('foto', 'noite', INTEIRA, V, { forca: noite, luz: branco });
+            gl.blendFunc(gl.DST_COLOR, gl.ZERO);
+            for (const { onde } of VIOLINOS)
+                if (onde[0] < V[0] + V[2] && onde[0] + onde[2] > V[0])
+                    pintar('foto', 'violino', onde, V, { forca: 1, luz: branco });
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+            const luz = [entre(1, .86, noite), entre(entre(1, .96, tarde), .72, noite), entre(entre(1, .9, tarde), .55, noite)];
+            pintar('foto', 'lousa', LOUSA, V, { forca: 1, luz });
+            const escrever = (nome, ate, apaga, resto) => { if (ate > 0 && (apaga < 1 || resto > 0))
+                pintar('giz', giz(nome, emPe), emPe ? EM_PE : LOUSA, V, { ate, apaga, resto, luz, largura: emPe ? 590 : 1656, borra: emPe ? 5 : 4 }); };
+            const trocou = p > .45, passa = suave(.15, .2, p), fim = suave(.785, .825, p);
+            escrever('ola', 1, passa, trocou ? .3 : passa);
+            escrever('ode', faixa(.2, .385, p), trocou ? 1 : 0, trocou ? .5 : 0);
+            escrever('acordes', trocou ? 1 : 0, fim, fim);
+            escrever('recital', faixa(.825, .93, p), 0, 0);
+            if (noite > 0)
+                pintar('brilho', 'lampadas', [LOUSA[0], LOUSA[1], LOUSA[2], 40], V, { forca: noite });
+            const perto = suave(.4, .45, p) * (1 - suave(.62, .67, p));
+            if (perto > 0)
+                pintar('parede', 'parede', PAREDE, V, { tamanhos: perto, frase: suave(.565, .595, p) * (1 - suave(.62, .65, p)), ate: entre(1040, 1400, faixa(.42, .57, p)) });
+            return { noite };
+        },
     };
 }

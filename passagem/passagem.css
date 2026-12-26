@@ -8,6 +8,8 @@
 .passagem .linhas-para{clip-path:polygon(var(--b) 0,106% 0,106% 100%,calc(var(--b) - 6%) 100%)}
 .passagem .cor-para{clip-path:polygon(var(--c) 0,106% 0,106% 100%,calc(var(--c) - 6%) 100%)}
 .passagem.anima :is(.cor-de,.linhas-para,.cor-para){will-change:clip-path}
+/* na saída da escola, a sala chega mais perto para o violão e a lousa ficarem na parte em cor */
+@media (min-aspect-ratio:1/1){.passagem :is(.linhas-de,.cor-de) img[src*=musica]{scale:1.2;transform-origin:100% 50%}}
 /* a sala da advocacia tem o assunto no meio: na chegada, ela anda para a direita para a sacola aparecer */
 .passagem :is(.linhas-para,.cor-para) img[src*=advocacia]{translate:33% 0}
 .passagem .veu{opacity:var(--ve);background:linear-gradient(96deg,transparent 22%,color-mix(in srgb,var(--chao) 74%,transparent) 31%,color-mix(in srgb,var(--chao) 82%,transparent) 55%,transparent 73%)}

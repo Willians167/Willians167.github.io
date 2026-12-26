@@ -38,7 +38,7 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .area:first-child{clip-path:none}
 .area:nth-child(2){--a:19%}.area:nth-child(3){--a:39%}.area:nth-child(4){--a:58%}.area:nth-child(5){--a:76%}
 .area img{position:absolute;left:calc(var(--a) - 1%);width:27%;height:100%;object-fit:cover}
-.area:nth-child(1) img{left:0;object-position:24% 50%}.area:nth-child(3) img{object-position:78% 50%}.area:nth-child(4) img{object-position:38% 50%}.area:nth-child(5) img{object-position:8% 50%}
+.area:nth-child(1) img{left:0;object-position:24% 50%}.area:nth-child(3) img{object-position:78% 50%}.area:nth-child(4) img{object-position:38% 50%}.area:nth-child(5) img{object-position:36% 50%}
 .area::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--chao) 70%,transparent),color-mix(in srgb,var(--chao) 86%,transparent) 34%,color-mix(in srgb,var(--chao) 78%,transparent) 66%,transparent 92%)}
 .lista{position:absolute;z-index:1;top:35vh;left:calc(var(--a) + 4.1%)}
 .area:first-child .lista{left:var(--margem)}
@@ -61,7 +61,7 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .faixa img{position:absolute;left:calc(var(--a) - 4%);width:calc(var(--l) + 6%);height:100%;object-fit:cover;transition:left .55s var(--curva),width .55s var(--curva)}
 .faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 44%,color-mix(in srgb,var(--chao) 88%,transparent) 80%,var(--chao))}
 .faixa:nth-child(1) img{left:0;width:calc(var(--l) + 2%);object-position:29% 50%;scale:-1 1}
-.faixa:nth-child(2) img{object-position:46% 50%}.faixa:nth-child(3) img{object-position:80% 50%}.faixa:nth-child(4) img{object-position:34% 50%}.faixa:nth-child(5) img{object-position:12% 50%}.faixa:nth-child(6) img{object-position:49% 50%}
+.faixa:nth-child(2) img{object-position:46% 50%}.faixa:nth-child(3) img{object-position:80% 50%}.faixa:nth-child(4) img{object-position:34% 50%}.faixa:nth-child(5) img{object-position:44% 50%}.faixa:nth-child(6) img{object-position:49% 50%}
 .faixa .texto{position:absolute;z-index:1;left:calc(var(--a) - .8%);width:calc(var(--l) - 2.4%);bottom:3.4vh;transition:left .55s var(--curva)}
 .faixa strong{display:block;font:400 clamp(.75rem,1.34vw,2rem)/1.12 var(--titulo);overflow-wrap:break-word}
 .mais{display:none}.mais>span:first-child{display:block;max-width:30ch;margin:10px 0 18px;line-height:1.35}
