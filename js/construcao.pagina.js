@@ -1,4 +1,4 @@
-export const achar = (s) => document.querySelector(s);
+export const achar = (s, onde = document) => onde.querySelector(s);
 export function criar(tag, texto = '', classe = '') {
     const e = document.createElement(tag);
     e.textContent = texto;

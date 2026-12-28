@@ -5,12 +5,12 @@
     <link rel="icon" href="/icone-48.png" sizes="48x48" type="image/png">
     <link rel="apple-touch-icon" href="/icone-180.png">
     <script>document.documentElement.classList.add("js")</script>
-    <title>Baldrame, materiais de construção (projeto conceitual)</title><meta name="description" content="Percorra os setores da loja, calcule o material da sua parede e veja o pedido chegar ao dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
+    <title>Baldrame, material de construção (projeto conceitual)</title><meta name="description" content="Traga a pe&#xE7;a velha: o balc&#xE3;o mede a rosca, a gaveta certa abre e a parede desliza at&#xE9; o dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
 <link rel="canonical" href="https://willians167.github.io/exemplos/construcao" />
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Baldrame, materiais de constru&#xE7;&#xE3;o" />
-<meta property="og:description" content="Percorra os setores da loja, calcule o material da sua parede e veja o pedido chegar ao dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
+<meta property="og:title" content="Baldrame, material de constru&#xE7;&#xE3;o" />
+<meta property="og:description" content="Traga a pe&#xE7;a velha: o balc&#xE3;o mede a rosca, a gaveta certa abre e a parede desliza at&#xE9; o dep&#xF3;sito. Projeto conceitual de p&#xE1;gina animada." />
 <meta property="og:url" content="https://willians167.github.io/exemplos/construcao" />
 <meta property="og:image" content="https://willians167.github.io/construcao/previa.jpg" />
 <meta property="og:image:width" content="1200">
@@ -18,70 +18,45 @@
 <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-    <link rel="stylesheet" href="/construcao/pagina.css?v=fjzgoj253q" />
-    <script type="module" src="/js/construcao.js?v=6wjgw6gume"></script></head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap">
+    <link rel="preload" as="image" href="/construcao/parada.webp">
+    <link rel="stylesheet" href="/construcao/pagina.css?v=nkpe6pgcau" />
+    <script type="module" src="/js/construcao.js?v=7ottif94lc"></script></head>
 <body>
 
 
-<main><section id="cena" data-cena><div class="palco"><canvas role="img" aria-label="Interior de uma loja de material de construção, com paredes azul-marinho e quatro setores emoldurados em madeira: básicos, tintas, ferramentas e acabamento. A câmera passa por cada um, e o pedido termina montado no balcão, com um carrinho de cimento e tijolo ao lado"></canvas>
-            <header class="topo"><span class="marca">Baldrame</span><span>Projeto conceitual</span><a href="#parede">Calcular<span> material</span></a></header>
-            <div class="letreiro abre" data-x="80" data-x-pe="560" data-h="850" data-entra="-1" data-sai=".085"><h1 id="titulo" tabindex="-1">Da fundação ao acabamento</h1></div>
-            <div class="letreiro" data-x="84" data-x-pe="92" data-h="690" data-entra=".09" data-sai=".235"><h2>Básicos</h2><p>Cimento, bloco, tubo e cabo na mesma prateleira.</p></div>
-            <div class="letreiro" data-x="408" data-x-pe="422" data-h="690" data-entra=".275" data-sai=".415"><h2>Tintas</h2><p>Latas do mesmo lote, para a cor não variar.</p></div>
-            <div class="letreiro" data-x="780" data-x-pe="782" data-h="690" data-entra=".455" data-sai=".6"><h2>Ferramentas</h2><p>Pegue na mão antes de levar.</p></div>
-            <div class="letreiro" data-x="930" data-x-pe="1128" data-h="690" data-entra=".645" data-sai=".785"><h2>Acabamento</h2><p>Lote e tonalidade conferidos na caixa.</p></div>
-            <div class="letreiro abre fim" data-x="80" data-x-pe="730" data-h="850" data-entra=".88" data-sai="2"><h2>Pedido no balcão</h2><a class="cheio" href="#parede">Calcular o meu</a></div></div></section>
+<main><section id="cena" data-cena><div class="palco"><canvas role="img" aria-label="Uma parede inteira de gavetas cor de zarcão, cada uma com a peça de verdade presa na frente. No balcão de aço há uma torneira velha sobre papel pardo. A rosca é medida: 21 milímetros, meia polegada. A gaveta N6 abre, cheia de vedantes. A parede corre para os lados e mostra o depósito, com blocos, cimento e tubos. No fim, um pacote amarrado com barbante espera no balcão"></canvas>
+            <h1 id="titulo" class="placa preso" tabindex="-1">Traga a peça&nbsp;velha</h1>
+            <svg id="cota" class="preso" width="1536" height="864" aria-hidden="true"><line class="cima" x1="505" x2="562"></line><line class="baixo" x1="505" x2="562"></line><line class="haste" x1="517" x2="517"></line><text x="488" y="510" text-anchor="end">21 mm</text></svg>
+            <div id="rosca" class="preso"><h2>Rosca <span>de 1/2</span></h2><p class="deitada">Se desse 26 mm, seria 3/4.</p><p class="em-pe">21 mm por fora. Se desse 26, seria 3/4.</p></div>
+            <h2 id="n6" class="placa preso">Está na gaveta&nbsp;N6</h2>
+            <h2 id="milheiro" class="preso">Do vedante <span>ao milheiro</span></h2>
+            <div id="pacote" class="placa preso"><h2>Uma viagem&nbsp;só</h2><p>O que vai junto já sai no pacote.</p><a class="botao escuro" href="#balcao">O que aconteceu em casa?</a></div>
+            <p class="marca"><b>Baldrame</b>Projeto conceitual</p>
+            <a class="pular" href="#balcao">Pular a cena</a></div></section>
 
-    <div class="atendimento"><div class="escolhas"><section id="parede" aria-labelledby="titulo-parede"><h2 id="titulo-parede">Quanto material vai na parede?</h2>
-                <p class="abertura">Puxe as bordas ou digite as medidas. A lista acompanha.</p>
-                <div class="prancha"><canvas id="desenho" role="img" aria-label="A sua parede em escala, com porta, janela e acabamento"></canvas>
-                    <span class="puxador" data-qual="largura" aria-hidden="true"></span><span class="puxador" data-qual="altura" aria-hidden="true"></span>
-                    <p class="cota larga"><label for="largura">Largura</label><input id="largura" type="number" min="1" max="12" step="0.1" value="6" inputmode="decimal"> m</p>
-                    <p class="cota alta"><label for="altura">Altura</label><input id="altura" type="number" min="1" max="4" step="0.1" value="2.8" inputmode="decimal"> m</p></div>
-                <p id="aviso-parede" role="status"></p>
-                <div class="ajustes"><div class="ajuste"><span>Portas</span><span class="contador"><button type="button" data-vao="portas" data-soma="-1" aria-label="Tirar uma porta">−</button><b id="portas" role="status">1</b><button type="button" data-vao="portas" data-soma="1" aria-label="P&#xF4;r uma porta">&#x2B;</button></span></div><div class="ajuste"><span>Janelas</span><span class="contador"><button type="button" data-vao="janelas" data-soma="-1" aria-label="Tirar uma janela">−</button><b id="janelas" role="status">1</b><button type="button" data-vao="janelas" data-soma="1" aria-label="P&#xF4;r uma janela">&#x2B;</button></span></div><fieldset class="ajuste"><legend>Bloco</legend>
-                        <label><input type="radio" name="bloco" value="9" checked><span>9 cm</span></label><label><input type="radio" name="bloco" value="14"><span>14 cm</span></label></fieldset>
-                    <fieldset class="ajuste"><legend>Reboco</legend>
-                        <label><input type="radio" name="lados" value="0"><span>Sem</span></label><label><input type="radio" name="lados" value="1"><span>1 lado</span></label><label><input type="radio" name="lados" value="2" checked><span>2 lados</span></label></fieldset></div>
-                <label class="pular"><input type="checkbox" id="sem-parede"> Não vou levantar parede, só quero comprar</label></section>
+    <section id="balcao" aria-labelledby="titulo-balcao"><div id="mapa" class="mapa" aria-hidden="true"></div>
+        <h2 id="titulo-balcao">O que aconteceu em&nbsp;casa?</h2>
+        <fieldset class="frases"><legend class="oculto">Situação</legend><label><input type="radio" name="caso" value="torneira" checked /><span>A torneira pinga</span></label><label><input type="radio" name="caso" value="pia" /><span>Vaza embaixo da pia</span></label><label><input type="radio" name="caso" value="descarga" /><span>A descarga n&#xE3;o para</span></label><label><input type="radio" name="caso" value="prateleira" /><span>A prateleira caiu</span></label><label><input type="radio" name="caso" value="parede" /><span>Vou levantar uma parede</span></label><button type="button" id="outra" aria-expanded="false">Trocar</button></fieldset>
+        <div class="tampo"><div id="perguntas"><h3>Meça a rosca antes de sair</h3><p>Do lado de fora, 1/2 mede 21 mm e 3/4 mede 26 mm. Na dúvida, traga a peça.</p><noscript><p>Para montar a lista do seu caso, ligue o JavaScript do navegador.</p></noscript></div>
+            <img id="peca" src="/construcao/foto-torneira.webp" width="660" height="660" loading="lazy" decoding="async" alt="Torneira de jardim sobre papel pardo">
+            <div id="comanda"><h3>Torneira que pinga</h3>
+                <p>Antes de abrir, feche o registro.</p>
+                <ul><li><b class="codigo">N6</b><span class="nome">Vedante de 1/2, dois. Um fica de reserva.</span><span class="preco">R$ 3,00</span></li><li><b class="codigo">O3</b><span class="nome">Veda-rosca 18 mm x 10 m</span><span class="preco">R$ 6,50</span></li></ul>
+                <p class="total"><b>Total</b><output>R$ 9,50</output></p>
+                <p class="depois">Trocou e ainda pinga? A sede gastou. Aí é torneira nova: gaveta M2, R$ 48,00.</p></div></div></section>
 
-            <section id="setores" aria-labelledby="titulo-setores"><h2 id="titulo-setores">O que mais falta?</h2>
-                <fieldset class="vaos"><legend class="oculto">Setor</legend><label><input type="radio" name="setor" value="basico" checked /><img src="/construcao/setor-basico.webp" alt width="610" height="1000" loading="lazy" /><span>B&#xE1;sicos</span></label><label><input type="radio" name="setor" value="tintas" /><img src="/construcao/setor-tintas.webp" alt width="610" height="1000" loading="lazy" /><span>Tintas</span></label><label><input type="radio" name="setor" value="ferramentas" /><img src="/construcao/setor-ferramentas.webp" alt width="610" height="1000" loading="lazy" /><span>Ferramentas</span></label><label><input type="radio" name="setor" value="acabamento" /><img src="/construcao/setor-acabamento.webp" alt width="610" height="1000" loading="lazy" /><span>Acabamento</span></label></fieldset>
-                <ul id="produtos"></ul></section></div>
+    <section id="dentro" aria-labelledby="titulo-dentro"><div class="vez"><h2 id="titulo-dentro">Do lado de&nbsp;dentro</h2>
+            <ul id="fila"><li><b class="numero">41</b><div><b>Torneira que pinga</b><span>Vedante de 1/2 separado.</span></div></li><li><b class="numero">42</b><div><b>Trouxe a pe&#xE7;a sem medida</b><span>Mediu 26 mm: &#xE9; 3/4, gaveta N7.</span></div></li><li><b class="numero">43</b><div><b>Lista do pedreiro, 14 itens</b><span>Tubo de 6 m sai pelo dep&#xF3;sito.</span></div></li><li><b class="numero">44</b><div><b>Parede de 6 x 2,8 m</b><span>390 blocos, entrega amanh&#xE3;.</span></div></li></ul></div>
+        <div id="mapa-dentro" class="mapa" aria-hidden="true"></div>
+        <div id="minimo"><h3>3 gavetas no mínimo</h3><p><b>N6 vedante de 1/2:</b> restam 6, o mínimo é 20.</p><p><b>E2 joelho 25 mm:</b> restam 9, o mínimo é 30.</p><p><b>O3 veda-rosca:</b> restam 4, chega na quinta.</p></div>
+        <div id="troca"><h3>Voltou para trocar</h3><p><b>Joelho 25 mm x 1/2.</b> Precisava de 3/4. Está sem cola e com nota.</p><p>Com cola ou rosca marcada, não volta para a gaveta.</p></div></section>
 
-        <a class="atalho" href="#pedido"><span id="atalho-itens"></span><b id="atalho-total"></b><span class="ver">Ver lista</span></a>
-
-        <aside id="pedido" aria-labelledby="titulo-pedido"><div id="montar"><h2 id="titulo-pedido" tabindex="-1">Lista de material</h2>
-                <ul id="lista"></ul>
-                <p id="vazio" hidden>Nada na lista. Meça a parede ou escolha em um setor.</p>
-                <div id="fecho"><fieldset class="receber"><legend class="oculto">Como receber</legend>
-                        <label><input type="radio" name="receber" value="obra" checked><span>Entregar na obra</span></label><label><input type="radio" name="receber" value="balcao"><span>Retirar</span></label></fieldset>
-                    <p id="km-linha"><label for="km">Distância até a obra</label> <span><input id="km" type="number" min="1" max="60" value="8" inputmode="numeric"> km</span></p>
-                    <dl><div><dt>Peso</dt><dd id="peso"></dd></div><div><dt>Frete</dt><dd id="frete"></dd></div><div class="soma"><dt>Total</dt><dd id="total" aria-live="polite"></dd></div></dl>
-                    <p id="transporte"></p>
-                    <button type="button" class="cheio" id="fechar">Fechar pedido</button>
-                    <p id="validade"></p></div></div>
-            <div id="recibo" hidden><h3 tabindex="-1">Pedido recebido</h3><p></p><a class="cheio" href="#deposito">Ver no depósito</a><button type="button" class="simples" id="outro">Fazer outro pedido</button></div></aside></div>
-
-    <section id="deposito" aria-labelledby="titulo-deposito"><header><h2 id="titulo-deposito">Atrás do balcão</h2><p>O que a equipe vê: separar, resolver o que faltou e carregar na ordem certa.</p></header>
-        <p id="aviso-deposito" role="status"></p>
-        <fieldset class="abas"><legend class="oculto">Parte do depósito</legend>
-            <label><input type="radio" name="mesa" value="separar" checked><span>Separar</span></label><label><input type="radio" name="mesa" value="caminhao"><span>Caminhão</span></label><label><input type="radio" name="mesa" value="precos"><span>Orçamentos</span></label></fieldset>
-        <div class="bancada"><div class="separacao"><h3>Separar</h3><div id="fila" role="group" aria-label="Pedidos"></div><div id="separar"></div></div>
-            <div class="expedicao"><h3>Caminhão das 13h</h3>
-                <div id="caminhao" aria-hidden="true"><img src="/construcao/caminhao.webp" alt width="1536" height="640" loading="lazy"><div id="carroceria"></div></div>
-                <p id="balanca" role="status"></p>
-                <ol id="paradas" aria-label="Ordem de entrega"></ol>
-                <p id="ordem"></p>
-                <div id="depois" hidden><h4>Segunda viagem</h4><ul id="segunda"></ul></div></div>
-            <div class="precos"><h3>Orçamentos vencendo</h3><ul id="orcamentos"></ul></div></div></section>
-
-    <footer><p>Loja, preços, estoque e endereços são de demonstração. Nada é enviado nem cobrado. O consumo é uma estimativa por índices usuais de obra e não substitui o cálculo do responsável pela obra.</p>
-        <p><a id="repetir" href="#cena">Entrar de novo na loja</a><a href="/">Ver outros exemplos</a></p></footer>
+    <footer><p>Loja, preços, medidas e estoque são de demonstração. Nada é enviado nem cobrado. A conta da parede é uma estimativa e não substitui a de quem responde pela obra.</p>
+        <p><a id="repetir" href="#cena">Ver a loja de novo</a><a href="/">Ver outros exemplos</a></p></footer>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="/passagem/passagem.css?v=m84nn9ri57" />
-<section class="passagem" id="skills" aria-labelledby="titulo-passagem" style="--chao:#0d162b"><div class="quadro"><picture class="linhas-de"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/construcao-topo-linhas.webp" width="780" height="1688" />
+<link rel="stylesheet" href="/passagem/passagem.css?v=36jmhz57v8" />
+<section class="passagem" id="skills" aria-labelledby="titulo-passagem" style="--chao:#421408"><div class="quadro"><picture class="linhas-de"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/construcao-topo-linhas.webp" width="780" height="1688" />
         <img src="/passagem/construcao-linhas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>
         <picture class="linhas-para"><source media="(max-aspect-ratio: 1/1)" srcset="/passagem/musica-base-linhas.webp" width="780" height="1688" />
         <img src="/passagem/musica-linhas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt /></picture>

@@ -1,127 +1,92 @@
-import { limitar } from './nucleo.js';
-import { area, calcular, frete, impede, numero, peso, quantia, quilos, reais, soma, viagens } from './construcao.calculo.js';
-import { LIMITES, iniciarParede } from './construcao.parede.js';
-import { achar, botao, criar, trocar } from './construcao.pagina.js';
-import { iniciarDeposito } from './construcao.deposito.js';
-const item = (setor, id, nome, un, preco, kg, nota, sugere) => ({ setor, id, nome, un, preco, kg, nota, sugere });
-const PRODUTOS = [
-    item('basico', 'tubo', 'Tubo de esgoto 100 mm', 'barra 6 m', 94, 6.2, 'Barra de 6 m não vai em carro de passeio. Cortamos ao meio sem custo.'),
-    item('basico', 'conduite', 'Eletroduto corrugado 25 mm', 'rolo 50 m', 79, 3.5, 'Amarelo, para embutir em parede. O laranja, reforçado, é para laje.'),
-    item('basico', 'cabo', 'Cabo flexível 2,5 mm²', 'rolo 100 m', 238, 3.2, 'Bitola mínima para tomada. Para iluminação, 1,5 mm² já atende.'),
-    item('basico', 'verga', 'Verga pronta 1,8 m', 'peça', 52, 45, 'Uma sobre cada vão, passando dos dois lados. Janela pede outra embaixo.', p => p.portas + p.janelas * 2),
-    item('tintas', 'selador', 'Selador acrílico', 'lata 18 L', 189, 24, 'Reboco novo: espere 28 dias de cura antes de selar.', p => p.lados ? 1 : 0),
-    item('tintas', 'acrilica', 'Tinta acrílica fosca', 'lata 18 L', 379, 26, 'Compre as latas do mesmo lote, para a cor não variar.', p => p.lados ? 1 : 0),
-    item('tintas', 'massa', 'Massa acrílica', 'balde 25 kg', 142, 25, 'Serve em área molhada. A massa corrida comum, só em parede seca.'),
-    item('tintas', 'rolo', 'Rolo de lã 23 cm', 'peça', 34, .3, 'Pelo baixo para parede lisa; alto para textura.'),
-    item('ferramentas', 'furadeira', 'Parafusadeira 12 V', 'peça', 329, 1.4, 'Boa para móvel e drywall. Para furar bloco, leve uma de impacto.'),
-    item('ferramentas', 'martelo', 'Martelo de unha 27 mm', 'peça', 49, .7, 'Cabo de madeira. Se afrouxar, trocamos a cunha no balcão.'),
-    item('ferramentas', 'alicate', 'Alicate universal 8"', 'peça', 58, .4, 'Cabo isolado para 1.000 V. Ainda assim, desligue o disjuntor.'),
-    item('ferramentas', 'chaves', 'Chaves combinadas, 6 a 22 mm', 'jogo', 189, 2.6, 'Vendemos avulsa também: a que some é sempre a de 10.'),
-    item('acabamento', 'porcelanato', 'Porcelanato 60 x 60', 'caixa 1,44 m²', 118, 32, 'Confira lote e tonalidade na caixa. Leve uma a mais para reposição.', p => Math.ceil(area(p) * 1.1 / 1.44)),
-    item('acabamento', 'pedra', 'Ardósia verde 30 x 30', 'caixa 1 m²', 72, 24, 'Pedra natural: a cor muda de peça para peça. Misture as caixas.', p => Math.ceil(area(p) * 1.1)),
-    item('acabamento', 'colante', 'Argamassa colante AC-III', 'saco 20 kg', 39, 20, 'A indicada para porcelanato. A AC-I não segura peça tão pouco porosa.'),
-    item('acabamento', 'rejunte', 'Rejunte flexível', 'pacote 1 kg', 12, 1, 'Junta mínima vem escrita na caixa do piso. Não encoste as peças.'),
-];
-export function iniciarAtendimento() {
-    const parede = { largura: 6, altura: 2.8, portas: 1, janelas: 1, bloco: '9', lados: 2 };
-    const extras = new Map();
-    let setor = 'basico', entrega = true, km = 8, fechado = 0;
-    const campos = { largura: achar('#largura'), altura: achar('#altura') };
-    const deposito = iniciarDeposito();
-    const desenhar = iniciarParede(achar('#desenho'), parede, atualizar);
-    const semParede = () => achar('#sem-parede').checked;
-    const linhas = () => [...(semParede() || impede(parede) ? [] : calcular(parede)), ...PRODUTOS.filter(p => extras.get(p.id)).map(({ nota: _n, sugere: _s, ...p }) => ({ ...p, qtd: extras.get(p.id) }))];
-    function por(id, qtd) {
-        if (qtd > 0)
-            extras.set(id, Math.min(qtd, 999));
-        else
-            extras.delete(id);
-        atualizar();
+import { Pintor, entre, suave } from './nucleo.js';
+import { BALCAO, N6, PERTO, camera, janela } from './construcao.camera.js';
+import { SHADERS, VERTICE } from './construcao.shaders.js';
+const PAREDE = [0, 0, 1792, 1008], TORNEIRA = [793.8, 711.9, 186.2, 163.4], PORTAL = [434.2, 135.4, 906.4, 657.4], LONGE = [0, 0, 1792, 790];
+const PAINEIS = [{ x: 459, largura: 425, anda: -416 }, { x: 884, largura: 441, anda: 420 }];
+const BRANCO = [1, 1, 1];
+export const gavetaAberta = (p) => suave(.425, .485, p) * (1 - suave(.56, .592, p));
+export const paredeAberta = (p) => suave(.63, .715, p) * (1 - suave(.885, .938, p));
+export async function abrirLoja(gl, aoChegar) {
+    const pintor = new Pintor(gl, VERTICE, SHADERS), fotos = {};
+    const trazer = (...nomes) => Promise.all(nomes.map(async (n) => { fotos[n] = await pintor.carregar(`/construcao/${n}.webp`); aoChegar(); }));
+    const pintar = (shader, nome, onde, V, valores = {}) => { const foto = fotos[nome]; if (foto)
+        pintor.pintar(shader, foto, onde, V, { forca: 1, luz: BRANCO, borda: 0, ...valores }); };
+    await trazer('parede', 'papel', 'torneira');
+    void new Promise(pronto => setTimeout(pronto, 250)).then(() => trazer('cima', 'perto')).then(() => trazer('gaveta', 'gaveta-aberta')).then(() => trazer('portal', 'corredor')).then(() => trazer('pacote', 'fita', 'parede-longe'));
+    function correr(c, aberta) {
+        const solta = suave(0, .16, aberta), corre = suave(.1, 1, aberta), z = 1 - .02 * solta, V = janela(c, z), V1 = janela(c);
+        for (const { x, largura, anda } of PAINEIS) {
+            const onde = [x + anda * corre, 152, largura, 625];
+            pintar('sombra', 'parede', [onde[0] - 26, 130, largura + 52, 700], V1, { forca: .62 * solta, redonda: -.05 });
+            pintar('painel', 'parede', onde, V, { parte: [x / 1792, largura / 1792, 1 - .06 * solta] });
+            if (solta > 0)
+                pintar('cor', 'parede', anda < 0 ? [onde[0] + largura, 152, 7 * solta, 625] : [onde[0], 152, -7 * solta, 625], V, { luz: [.42, .13, .04] });
+        }
     }
-    function contador(nome, qtd, mudar) {
-        const c = criar('span', '', 'contador');
-        c.append(botao('−', '', () => mudar(qtd - 1), `Tirar um: ${nome}`), criar('b', String(qtd)), botao('+', '', () => mudar(qtd + 1), `Pôr mais um: ${nome}`));
-        return c;
+    return {
+        pintar(p, tela) {
+            const c = camera(p, tela), V = janela(c), mira = [c.miraX - c.lenteX / 2, c.miraY - c.lenteY / 2, c.lenteX, c.lenteY], olho = [c.x, c.y, c.avanco];
+            const deCima = suave(.108, .121, p) * (1 - suave(.306, .319, p)), abre = gavetaAberta(p), aberta = paredeAberta(p), longe = suave(.94, .968, p);
+            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+            gl.clearColor(.1, .05, .03, 1);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            if (deCima < 1) {
+                const naLoja = c.avanco < .97;
+                if (naLoja)
+                    pintar('foto', 'parede', PAREDE, V);
+                if (aberta > 0)
+                    pintar('corredor', 'corredor', mira, mira, { olho });
+                if (naLoja) {
+                    if (aberta > 0) {
+                        pintar('portal', 'portal', PORTAL, V);
+                        correr(c, aberta);
+                    }
+                    if (longe > 0)
+                        pintar('foto', 'parede-longe', LONGE, V, { forca: longe });
+                    perto(V, tela, abre);
+                }
+                objetos(c, mira, olho, p, tela);
+            }
+            if (deCima > 0) {
+                const D = janela(c, BALCAO.peca);
+                pintar('cima', 'cima', D, D, { forca: deCima });
+            }
+            return c;
+        },
+    };
+    function perto(V, tela, abre) {
+        const chega = 1 - suave(700, 860, V[2] * (tela.emPe ? 2.2 : 1)), colado = tela.estreita ? 0 : 1 - suave(440, 560, V[2]);
+        if (V[0] > PERTO[0] + PERTO[2] || V[0] + V[2] < PERTO[0] || chega <= 0)
+            return;
+        if (colado < 1)
+            pintar('foto', 'perto', PERTO, V, { forca: chega, borda: .06 });
+        const { origem: [x, y], por, largura, altura } = N6, inteira = [x, y, largura * por, altura * por], G = [(V[0] - x) / por, (V[1] - y) / por, V[2] / por, V[3] / por];
+        if (colado > 0)
+            pintar('foto', 'gaveta', inteira, V, { forca: colado, borda: .09 * suave(396, 450, V[2]) });
+        if (abre <= 0)
+            return;
+        const forca = Math.max(chega, colado), q = (1 / (1 - abre * .2212) - 1) / .284;
+        pintar('gaveta', 'gaveta-aberta', [360, 200, 840, 640], G, { abre, forca });
+        const e = entre(484, 434, q), topo = entre(243, 548, q);
+        pintar('fechada', 'gaveta', [e, topo, entre(1026, 1130, q) - e, entre(477, 768, q) - topo], G, { forca: forca * (1 - suave(.1, .6, q)) });
     }
-    function mostrarProdutos() {
-        trocar(achar('#produtos'), PRODUTOS.filter(p => p.setor === setor).map(p => {
-            const li = criar('li'), qtd = extras.get(p.id) ?? 0, bom = semParede() || impede(parede) ? 0 : p.sugere?.(parede) ?? 0, compra = criar('div', '', 'compra'), preco = criar('p');
-            preco.append(criar('b', reais(p.preco)), criar('small', p.un));
-            compra.append(preco, qtd ? contador(p.nome, qtd, q => por(p.id, q)) : botao(bom > 1 ? `Levar ${bom}` : 'Levar', 'linha-botao', () => por(p.id, Math.max(1, bom)), `Levar ${bom > 1 ? `${bom} ` : ''}${p.nome}`));
-            li.append(criar('h3', p.nome), criar('p', p.nota), compra);
-            if (bom > 1 && !qtd)
-                li.append(criar('small', `${bom} é a conta para a sua parede.`, 'conta'));
-            return li;
-        }));
+    function objetos(c, mira, olho, p, tela) {
+        if (c.avanco < .98)
+            pintar('balcao', 'parede', mira, mira, { olho });
+        if (c.avanco < BALCAO.frente - .03)
+            pintar('frente', 'parede', [-400, 965, 2592, 900], janela(c, BALCAO.frente));
+        if (c.avanco > BALCAO.peca - .1 || (p > .5 && p < .8))
+            return;
+        const V = janela(c, BALCAO.peca);
+        if (p < .5) {
+            pintar('papel', 'papel', mira, mira, { olho });
+            return pintar('foto', 'torneira', TORNEIRA, V);
+        }
+        const [pacote, fita] = tela.emPe ? [[690, 706, 420, 129.4], [938, 798, 176, 84.9]] : [[403.7, 656, 628.8, 193.7], [1096.7, 738.8, 263.7, 127.2]];
+        const chao = [[pacote[0] - 10, pacote[1] + pacote[3] * .78, pacote[2] * .98, pacote[3] * .34], [fita[0] - 12, fita[1] + fita[3] * .58, fita[2] * .74, fita[3] * .4], [fita[0] + fita[2] * .46, fita[1] + fita[3] * .74, fita[2] * .6, fita[3] * .34]];
+        for (const onde of chao)
+            pintar('sombra', 'parede', onde, V, { forca: .8, redonda: 1 });
+        pintar('foto', 'pacote', pacote, V);
+        pintar('foto', 'fita', fita, V);
     }
-    function mostrarPedido(lista, motivo) {
-        trocar(achar('#lista'), lista.map(l => {
-            const li = criar('li'), nome = criar('span', l.nome, 'nome'), direita = criar('span', reais(l.preco * l.qtd), 'preco');
-            if (extras.has(l.id))
-                li.append(nome, contador(l.nome, l.qtd, q => por(l.id, q)), direita);
-            else
-                li.append(nome, criar('b', quantia(l.qtd, l.un)), direita);
-            return li;
-        }));
-        const kg = peso(lista), custo = entrega ? frete(km, kg) : 0, vezes = viagens(kg), vence = new Date();
-        vence.setDate(vence.getDate() + 7);
-        achar('#vazio').hidden = lista.length > 0;
-        achar('#fecho').hidden = !lista.length;
-        achar('#peso').textContent = quilos(kg);
-        achar('#frete').textContent = entrega ? reais(custo) : 'Grátis';
-        achar('#total').textContent = achar('#atalho-total').textContent = reais(soma(lista) + custo);
-        achar('#atalho-itens').textContent = lista.length === 1 ? '1 item' : `${lista.length} itens`;
-        achar('#km-linha').hidden = !entrega;
-        achar('#transporte').textContent = entrega ? vezes > 1 ? `Passa de 4 t: são ${vezes} viagens do caminhão.` : 'Cabe em uma viagem do caminhão de 4 t.' : kg > 600 ? `São ${quilos(kg)}. Picape comum leva cerca de 600 kg: venha em ${Math.ceil(kg / 600)} vezes ou peça entrega.` : 'Separamos em até duas horas. Traga o número do pedido.';
-        achar('#validade').textContent = `Preço garantido até ${vence.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`;
-        achar('#fechar').disabled = !!motivo;
-    }
-    function atualizar() {
-        const motivo = semParede() ? '' : impede(parede), m2 = area(parede), aviso = achar('#aviso-parede');
-        for (const q of ['largura', 'altura'])
-            if (document.activeElement !== campos[q])
-                campos[q].value = String(parede[q]);
-        achar('#portas').textContent = String(parede.portas);
-        achar('#janelas').textContent = String(parede.janelas);
-        aviso.textContent = motivo || `${numero(m2, 1)} m² de parede${parede.portas + parede.janelas ? ', já sem os vãos' : ''}. A conta inclui 10% de sobra para quebra e recorte.`;
-        aviso.classList.toggle('alerta', !!motivo);
-        desenhar(!motivo);
-        mostrarProdutos();
-        mostrarPedido(linhas(), motivo);
-    }
-    for (const q of ['largura', 'altura']) {
-        const ler = () => { const v = campos[q].valueAsNumber; if (Number.isFinite(v)) {
-            parede[q] = Math.round(limitar(v, ...LIMITES[q]) * 100) / 100;
-            atualizar();
-        } };
-        campos[q].addEventListener('input', () => { const v = campos[q].valueAsNumber; if (v >= LIMITES[q][0] && v <= LIMITES[q][1])
-            ler(); });
-        campos[q].addEventListener('blur', () => { ler(); campos[q].value = String(parede[q]); });
-    }
-    document.querySelectorAll('[data-vao]').forEach(b => b.addEventListener('click', () => {
-        const q = b.dataset.vao;
-        parede[q] = limitar(parede[q] + Number(b.dataset.soma), 0, 4);
-        atualizar();
-    }));
-    const ouvir = (nome, usar) => document.querySelectorAll(`input[name=${nome}]`).forEach(i => i.addEventListener('change', () => { usar(i.value); atualizar(); }));
-    ouvir('bloco', v => { parede.bloco = v; });
-    ouvir('lados', v => { parede.lados = Number(v); });
-    ouvir('setor', v => { setor = v; });
-    ouvir('receber', v => { entrega = v === 'obra'; });
-    achar('#sem-parede').addEventListener('change', atualizar);
-    const distancia = achar('#km');
-    distancia.addEventListener('input', () => { if (distancia.valueAsNumber >= 1 && distancia.valueAsNumber <= 60) {
-        km = distancia.valueAsNumber;
-        atualizar();
-    } });
-    distancia.addEventListener('blur', () => { km = limitar(Math.round(distancia.valueAsNumber || km), 1, 60); distancia.value = String(km); atualizar(); });
-    achar('#fechar').addEventListener('click', () => {
-        fechado = deposito.receber(linhas(), entrega ? km : 0);
-        achar('#recibo p').textContent = entrega ? `Pedido ${fechado}. O depósito já começou a separar.` : `Pedido ${fechado}. Retire no balcão com este número.`;
-        achar('#montar').hidden = true;
-        achar('#recibo').hidden = false;
-        achar('#recibo h3').focus({ preventScroll: true });
-    });
-    achar('#outro').addEventListener('click', () => { extras.clear(); achar('#recibo').hidden = true; achar('#montar').hidden = false; atualizar(); achar('#titulo-pedido').focus({ preventScroll: true }); });
-    atualizar();
 }

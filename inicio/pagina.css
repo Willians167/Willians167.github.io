@@ -38,7 +38,7 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .area:first-child{clip-path:none}
 .area:nth-child(2){--a:19%}.area:nth-child(3){--a:39%}.area:nth-child(4){--a:58%}.area:nth-child(5){--a:76%}
 .area img{position:absolute;left:calc(var(--a) - 1%);width:27%;height:100%;object-fit:cover}
-.area:nth-child(1) img{left:0;object-position:24% 50%}.area:nth-child(3) img{object-position:78% 50%}.area:nth-child(4) img{object-position:38% 50%}.area:nth-child(5) img{object-position:36% 50%}
+.area:nth-child(1) img{left:0;object-position:24% 50%}.area:nth-child(3) img{object-position:78% 50%}.area:nth-child(4) img{object-position:20% 50%}.area:nth-child(5) img{object-position:36% 50%}
 .area::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--chao) 70%,transparent),color-mix(in srgb,var(--chao) 86%,transparent) 34%,color-mix(in srgb,var(--chao) 78%,transparent) 66%,transparent 92%)}
 .lista{position:absolute;z-index:1;top:35vh;left:calc(var(--a) + 4.1%)}
 .area:first-child .lista{left:var(--margem)}
@@ -85,7 +85,7 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 }
 
 /* como eu trabalho: a palavra "parede" cai sempre no mesmo eixo, da conversa ao código */
-.processo{--loja:linear-gradient(#0d162bd9,#0d162bd9),url(/passagem/construcao-linhas.webp);position:relative;overflow:hidden;min-height:100svh;display:grid;align-content:center;padding:clamp(48px,8vh,96px) 0;background:var(--papel)}
+.processo{--loja:linear-gradient(#421408d9,#421408d9),url(/passagem/construcao-linhas.webp);position:relative;overflow:hidden;min-height:100svh;display:grid;align-content:center;padding:clamp(48px,8vh,96px) 0;background:var(--papel)}
 .processo::before{content:"";position:absolute;inset:0;background:var(--loja) 50% 50%/cover;clip-path:polygon(50% 0,100% 0,100% 100%,44% 100%)}
 .processo>*{position:relative}
 .processo header{width:49%;margin-bottom:clamp(28px,5.4vh,60px);padding-left:var(--margem)}
@@ -99,11 +99,11 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .exemplo{display:grid;grid-template-columns:51% 49%;align-items:last baseline;padding-right:var(--margem);color:var(--papel);font-size:clamp(1.05rem,1.45vw,1.7rem);line-height:1.25}
 .exemplo>:first-child{padding-right:.45em;text-align:right}
 .exemplo b{color:var(--ceu);font:400 1.5em/1 var(--titulo)}
-.exemplo small{display:block;margin-top:8px;color:#c9d6ea;font-size:max(.78em,.86rem);line-height:1.35}
+.exemplo small{display:block;margin-top:8px;color:#f0d9c6;font-size:max(.78em,.86rem);line-height:1.35}
 .exemplo:has(small){align-items:baseline}
 .codigo{font-family:ui-monospace,Consolas,monospace}.codigo>:first-child{padding-right:0}
 .seta{display:flex;align-items:baseline;gap:.6em}.seta svg{flex:none;align-self:flex-start;width:2em;margin:.55em 0 0 .1em;color:var(--ceu)}
-.origem{position:absolute!important;right:var(--margem);bottom:22px;color:#c9d6ea;font-size:.95rem}
+.origem{position:absolute!important;right:var(--margem);bottom:22px;color:#f0d9c6;font-size:.95rem}
 @media(max-width:1100px){
   .exemplo{grid-template-columns:46% 54%;font-size:1rem;text-wrap:balance}.exemplo>:first-child{justify-self:end;max-width:10.5em;font-size:.95rem}
   .seta{gap:.4em}.seta svg{width:1.4em}
@@ -183,3 +183,5 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .sem-cena .skills,:root:not(.js) .skills{top:100svh;bottom:auto;height:100svh}
 .sem-cena .ancora,:root:not(.js) .ancora{height:100svh}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* celular estreito: WhatsApp, LinkedIn e Gmail na mesma linha */
+@media(max-width:380px){.convite .acoes{gap:8px}.convite .acoes .botao{padding-inline:12px}}
