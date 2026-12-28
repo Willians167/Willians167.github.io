@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://willians167.github.io/sitemap.xml
+Sitemap: https://willthedev.com.br/sitemap.xml
