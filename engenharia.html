@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="/icone.svg" type="image/svg+xml">
+    <link rel="icon" href="/icone-48.png" sizes="48x48" type="image/png">
+    <link rel="apple-touch-icon" href="/icone-180.png">
+    <script>document.documentElement.classList.add("js")</script>
+    <title>Engenharia de software e IA como coworker, Willians Costa</title>
+    <meta name="description" content="Ci&#xEA;ncia da Computa&#xE7;&#xE3;o, arquitetura e c&#xF3;digo limpo para decidir. IA como coworker, dentro de um harness com testes e revis&#xE3;o." />
+<link rel="canonical" href="https://willians167.github.io/engenharia" />
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Eu respondo pela engenharia. A IA trabalha comigo." />
+<meta property="og:description" content="Ci&#xEA;ncia da Computa&#xE7;&#xE3;o, arquitetura e c&#xF3;digo limpo para decidir. IA como coworker, dentro de um harness com testes e revis&#xE3;o." />
+<meta property="og:url" content="https://willians167.github.io/engenharia" />
+<meta property="og:image" content="https://willians167.github.io/livros/previa.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/livros/engenharia.css?v=snnlqg40wy" />
+    <script type="module" src="/js/engenharia.js?v=h2tb5yezpw"></script>
+</head>
+<body>
+
+
+
+<header class="larg topo"><a href="/">Voltar para a cidade</a></header>
+
+<main>
+    <div class="larg abre">
+        <h1>Eu respondo pela engenharia. A&nbsp;IA trabalha comigo.</h1>
+        <p>Uso a IA como coworker: ela lê o projeto, propõe código e executa testes. A arquitetura, a revisão e a decisão final são minhas.</p>
+    </div>
+
+    <section class="larg" aria-labelledby="titulo-base">
+        <div class="formacao">
+            <h2 id="titulo-base">Formação em Ciência da Computação</h2>
+            <p>Algoritmos, estruturas de dados e arquitetura. É essa base que me permite ler, corrigir e recusar o código que a IA propõe.</p>
+        </div>
+
+        <article class="livro">
+            <img src="/livros/ddd.webp" width="494" height="760" alt="Capa do livro Domain-Driven Design, de Eric Evans">
+            <div>
+                <h3>O código fala a língua do negócio</h3>
+                <p>O balcão diz parede, bloco e saco de cimento. O programa também. Quem entende da loja consegue conferir a regra.</p>
+                <p class="ref">Domain-Driven Design, Eric Evans</p>
+            </div>
+            <div class="prova">
+                <code class="arquivo">construcao.calculo.ts</code>
+<pre><i>calcular</i>({
+  largura: 6, altura: 2.8,
+  portas: 1, janelas: 1,
+  bloco: '9', lados: 2
+})</pre>
+                <p class="sai"><span><b>390</b> blocos</span> <span><b>5</b> sacos de cimento</span> <span><b>9</b> sacos de cal</span> <span><b>1,5 m³</b> de areia</span></p>
+            </div>
+        </article>
+
+        <article class="livro">
+            <img src="/livros/clean-architecture.webp" width="581" height="760" loading="lazy" decoding="async" alt="Capa do livro Clean Architecture, de Robert C. Martin">
+            <div>
+                <h3>A regra não conhece a tela</h3>
+                <p>As dependências apontam para dentro. A conta da loja não importa nenhum outro arquivo, então a tela muda e a regra continua igual.</p>
+                <p class="ref">Clean Architecture, Robert C. Martin</p>
+            </div>
+            <div class="prova">
+                <p class="arquivo">Quem importa quem, na loja de construção</p>
+                <ol class="importa">
+                    <li><span>Tela</span> <code>construcao.balcao.ts</code></li>
+                    <li><span>Atendimento</span> <code>construcao.situacoes.ts</code></li>
+                    <li><span>Regra</span> <code>construcao.calculo.ts</code></li>
+                </ol>
+                <p class="sai"><span><b>0</b> dependências na regra</span></p>
+            </div>
+        </article>
+
+        <article class="livro">
+            <img src="/livros/codigo-limpo.webp" width="540" height="760" loading="lazy" decoding="async" alt="Capa do livro Código Limpo, de Robert C. Martin">
+            <div>
+                <h3>Uma função, um assunto</h3>
+                <p>Nome claro, corpo curto e nenhuma surpresa. Dá para ler a regra do frete sem abrir outro arquivo.</p>
+                <p class="ref">Código Limpo, Robert C. Martin</p>
+            </div>
+            <div class="prova">
+                <code class="arquivo">construcao.calculo.ts</code>
+<pre><s>/** Até 5 km é valor fixo;
+    depois soma por quilômetro.
+    Cada viagem do caminhão conta. */</s>
+export const <i>frete</i> =
+  (km: number, kg: number) =>
+    (60 + Math.max(0, km - 5) * 6)
+    * <i>viagens</i>(kg);</pre>
+            </div>
+        </article>
+
+        <article class="livro">
+            <img src="/livros/algoritmos.webp" width="551" height="760" loading="lazy" decoding="async" alt="Capa do livro Entendendo Algoritmos, de Aditya Y. Bhargava">
+            <div>
+                <h3>A estrutura certa para a pergunta certa</h3>
+                <p>O prazo judicial pergunta a cada dia: é feriado? Os feriados fixos ficam em uma tabela hash, com resposta em tempo constante.</p>
+                <p class="ref">Entendendo Algoritmos, Aditya Y. Bhargava</p>
+            </div>
+            <div class="prova">
+                <code class="arquivo">advocacia.prazo.ts</code>
+<pre>const FIXOS = new <i>Set</i>([
+  101, 421, 501, 907, …
+]);
+
+<s>// O(1) por dia</s>
+FIXOS.<i>has</i>(numero)
+
+<s>// O(n) nos dias</s>
+<i>contarPrazo</i>(saida, 15)</pre>
+                <p class="sai"><span>Sai em 01/09/2026, 15 dias úteis</span> <span>Vence em <b>24/09/2026</b></span></p>
+            </div>
+        </article>
+    </section>
+
+    <section class="harness" aria-labelledby="titulo-equilibrio">
+        <div class="larg">
+            <div class="intro">
+                <h2 id="titulo-equilibrio">O equilíbrio do engenheiro de software moderno</h2>
+                <p>Eu trago o conhecimento para decidir. A IA traz velocidade para executar. O harness é a engenharia que liga os dois lados.</p>
+            </div>
+
+            <div class="equilibrio">
+                <div class="lados">
+                    <p class="eu"><b>Eu</b> <span>Base, critério e decisão</span></p>
+                    <p class="meio"><b>Harness</b></p>
+                    <p class="ia"><b>IA</b> <span>Coworker</span></p>
+                </div>
+                <ol>
+                        <li>
+                            <span class="eu"><span class="so-leitor">Eu: </span>Defino o dom&#xED;nio e a arquitetura</span>
+                            <i class="vai" aria-hidden="true"></i>
+                            <b>Contexto</b>
+                            <i class="vai" aria-hidden="true"></i>
+                            <span class="ia"><span class="so-leitor">IA: </span>L&#xEA; as regras antes de propor</span>
+                        </li>
+                        <li>
+                            <span class="eu"><span class="so-leitor">Eu: </span>Digo o que pode ser mudado</span>
+                            <i class="vai" aria-hidden="true"></i>
+                            <b>Permiss&#xF5;es</b>
+                            <i class="vai" aria-hidden="true"></i>
+                            <span class="ia"><span class="so-leitor">IA: </span>Muda s&#xF3; o que est&#xE1; liberado</span>
+                        </li>
+                        <li>
+                            <span class="eu"><span class="so-leitor">Eu: </span>Escolho o que precisa passar</span>
+                            <i class="vai" aria-hidden="true"></i>
+                            <b>Testes</b>
+                            <i class="vem" aria-hidden="true"></i>
+                            <span class="ia"><span class="so-leitor">IA: </span>Executa e corrige o que falhou</span>
+                        </li>
+                        <li>
+                            <span class="eu"><span class="so-leitor">Eu: </span>Reviso e autorizo</span>
+                            <i class="vem" aria-hidden="true"></i>
+                            <b>Aprova&#xE7;&#xE3;o</b>
+                            <i class="vem" aria-hidden="true"></i>
+                            <span class="ia"><span class="so-leitor">IA: </span>Entrega pronto para revis&#xE3;o</span>
+                        </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="vivo">
+            <canvas aria-hidden="true"></canvas>
+            <div class="larg">
+                <div class="ciclo">
+                    <h3 id="titulo-ciclo">O ciclo de uma mudança</h3>
+                    <p>Começa no meu pedido e só vai ao ar com a minha aprovação.</p>
+                    <div class="partes" aria-hidden="true">
+                            <b>Eu</b>
+                            <b>IA</b>
+                            <b>Harness</b>
+                            <b>Projeto</b>
+                    </div>
+                    <ol class="sequencia" aria-labelledby="titulo-ciclo">
+<li class="recado vai" style="--a:0;--n:2"><span><span class="so-leitor">De Eu para Harness: </span>Pedido e regras do projeto</span></li><li class="recado vem" style="--a:1;--n:1"><span><span class="so-leitor">De Harness para IA: </span>Contexto</span></li>                        <li class="laco">
+                            <b>Repete até passar</b>
+                            <ol>
+<li class="recado vai" style="--a:1;--n:1"><span><span class="so-leitor">De IA para Harness: </span>Pede para mudar um arquivo</span></li><li class="recado vai" style="--a:2;--n:1"><span><span class="so-leitor">De Harness para Projeto: </span>Confere a permiss&#xE3;o e grava</span></li><li class="recado vai" style="--a:2;--n:1"><span><span class="so-leitor">De Harness para Projeto: </span>Executa os testes</span></li><li class="recado vem erro" style="--a:2;--n:1"><span><span class="so-leitor">De Projeto para Harness: </span>Falhou: N6 vazia ainda entrega</span></li><li class="recado vem erro" style="--a:1;--n:1"><span><span class="so-leitor">De Harness para IA: </span>Devolve o erro</span></li>                            </ol>
+                        </li>
+<li class="recado vem certo" style="--a:2;--n:1"><span><span class="so-leitor">De Projeto para Harness: </span>Todos os testes passaram</span></li><li class="recado vem" style="--a:0;--n:2"><span><span class="so-leitor">De Harness para Eu: </span>P&#xE1;gina pronta para eu ver</span></li><li class="recado vai" style="--a:0;--n:2"><span><span class="so-leitor">De Eu para Harness: </span>Aprovo</span></li><li class="recado vai" style="--a:2;--n:1"><span><span class="so-leitor">De Harness para Projeto: </span>Publica</span></li>                    </ol>
+                </div>
+
+                <div class="caso">
+                    <div>
+                        <h3>Este site passa pelo harness</h3>
+                        <dl>
+                            <div><dt>16</dt><dd>verificações automáticas em cada página com cena animada</dd></div>
+                            <div><dt>86</dt><dd>conferências de uso na loja de construção, no computador e em celular simulado</dd></div>
+                            <div><dt>345</dt><dd>arquivos comparados um a um na publicação de 28/12/2026</dd></div>
+                        </dl>
+                    </div>
+                    <div>
+                        <h3>O erro da gaveta N6</h3>
+                        <p>Um teste com a gaveta zerada mostrou que a loja ainda entregava a peça. O erro voltou, e a correção virou regra:</p>
+<pre>const falta = tira?.find(
+  ([g, n]) => ESTOQUE[g].resta &lt; n);
+
+<em>"Faltou na N6. Avisamos quando chegar."</em></pre>
+                    </div>
+                </div>
+
+                <p class="fonte">Definição de harness: <a href="https://martinfowler.com/articles/harness-engineering.html">Harness engineering for coding agent users</a>, de Birgitta Böckeler.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="larg cursos" aria-labelledby="titulo-cursos">
+        <h2 id="titulo-cursos">Cursos de IA</h2>
+        <p>Cursos que concluí nas duas ferramentas que uso como coworker.</p>
+        <div class="trilhas">
+                <article>
+                    <h3>Claude</h3>
+                    <p>Prepara para: <a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations">Claude Certified Developer&#xA0;&#x2013; Foundations</a></p>
+                        <h4>Base recomendada</h4>
+                        <ul lang="en">
+                                <li>Claude 101</li>
+                                <li>Claude Code 101</li>
+                                <li>Claude Platform 101</li>
+                                <li>Claude Code in Action</li>
+                                <li>Building with the Claude API</li>
+                                <li>Introduction to Model Context Protocol</li>
+                                <li>Model Context Protocol: Advanced Topics</li>
+                                <li>AI Fluency: Framework &amp; Foundations</li>
+                                <li>AI Capabilities and Limitations</li>
+                        </ul>
+                        <h4>Preparat&#xF3;rio da prova</h4>
+                        <ul lang="en">
+                                <li>MSO Foundations</li>
+                                <li>Production-Grade Prompting, Agents &amp; Tool Use</li>
+                                <li>Claude Code, MCP &amp; Integration</li>
+                                <li>Production Engineering, Evals &amp; Security</li>
+                                <li>Accelerators &amp; IP Contribution</li>
+                        </ul>
+                </article>
+                <article>
+                    <h3>GitHub Copilot</h3>
+                    <p>Prepara para: <a href="https://learn.microsoft.com/pt-br/credentials/certifications/github-copilot/">GitHub Copilot, GH-300</a></p>
+                        <h4>Conceitos b&#xE1;sicos, parte 1</h4>
+                        <ul lang="pt-BR">
+                                <li>IA respons&#xE1;vel com o GitHub Copilot</li>
+                                <li>Introdu&#xE7;&#xE3;o ao GitHub Copilot</li>
+                                <li>Introdu&#xE7;&#xE3;o &#xE0; engenharia de prompts</li>
+                                <li>Introdu&#xE7;&#xE3;o aos Espa&#xE7;os do Copilot</li>
+                                <li>Recursos avan&#xE7;ados do GitHub Copilot</li>
+                                <li>Copilot na IDE, no chat, no GitHub.com e na linha de comando</li>
+                                <li>Gerenciamento e personaliza&#xE7;&#xE3;o</li>
+                                <li>Casos de uso de IA no ciclo de desenvolvimento</li>
+                                <li>Testes de unidade com o GitHub Copilot</li>
+                        </ul>
+                        <h4>Conceitos b&#xE1;sicos, parte 2</h4>
+                        <ul lang="pt-BR">
+                                <li>Aplicativos com o modo de agente</li>
+                                <li>Desenvolvimento com o Copilot na nuvem</li>
+                                <li>Introdu&#xE7;&#xE3;o ao MCP Server</li>
+                                <li>Revis&#xE3;o de c&#xF3;digo e pull requests</li>
+                                <li>GitHub Copilot com JavaScript</li>
+                                <li>GitHub Copilot com Python</li>
+                        </ul>
+                        <h4>Exerc&#xED;cio no GitHub Skills</h4>
+                        <ul lang="en">
+                                <li> <a href="https://github.com/Willians167/skills-getting-started-with-github-copilot">Getting Started with GitHub Copilot</a> </li>
+                        </ul>
+                </article>
+        </div>
+    </section>
+</main>
+
+<footer class="larg fim"><a href="/#projetos">Ver os projetos</a> <a href="/#contato">Conversar</a></footer>
+
+</body></html>

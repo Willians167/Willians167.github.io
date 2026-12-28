@@ -84,42 +84,21 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
   .faixas:has(.faixa:nth-child(n+2).aberta) .faixa:nth-child(1) .texto{left:2vw;max-width:12%}
 }
 
-/* como eu trabalho: a palavra "parede" cai sempre no mesmo eixo, da conversa ao código */
-.processo{--loja:linear-gradient(#421408d9,#421408d9),url(/passagem/construcao-linhas.webp);position:relative;overflow:hidden;min-height:100svh;display:grid;align-content:center;padding:clamp(48px,8vh,96px) 0;background:var(--papel)}
-.processo::before{content:"";position:absolute;inset:0;background:var(--loja) 50% 50%/cover;clip-path:polygon(50% 0,100% 0,100% 100%,44% 100%)}
-.processo>*{position:relative}
-.processo header{width:49%;margin-bottom:clamp(28px,5.4vh,60px);padding-left:var(--margem)}
-.processo h2{font-size:clamp(2rem,3.7vw,4.6rem);line-height:1.06;white-space:nowrap}
-.processo header p{margin-top:12px;font-size:clamp(1.1rem,1.45vw,1.6rem);line-height:1.35}
-.processo ol{padding:0;list-style:none}
-.processo li{display:grid;grid-template-columns:44% 56%;align-items:start;min-height:clamp(112px,16vh,180px)}
-.passo{max-width:calc(var(--margem) + 31em);padding-left:var(--margem)}
-.passo h3{color:var(--magenta);font-size:clamp(1.3rem,1.75vw,2.1rem);line-height:1.06}
-.passo p{margin-top:7px;font-size:clamp(1rem,1.18vw,1.35rem);line-height:1.42;text-wrap:pretty}
-.exemplo{display:grid;grid-template-columns:51% 49%;align-items:last baseline;padding-right:var(--margem);color:var(--papel);font-size:clamp(1.05rem,1.45vw,1.7rem);line-height:1.25}
-.exemplo>:first-child{padding-right:.45em;text-align:right}
-.exemplo b{color:var(--ceu);font:400 1.5em/1 var(--titulo)}
-.exemplo small{display:block;margin-top:8px;color:#f0d9c6;font-size:max(.78em,.86rem);line-height:1.35}
-.exemplo:has(small){align-items:baseline}
-.codigo{font-family:ui-monospace,Consolas,monospace}.codigo>:first-child{padding-right:0}
-.seta{display:flex;align-items:baseline;gap:.6em}.seta svg{flex:none;align-self:flex-start;width:2em;margin:.55em 0 0 .1em;color:var(--ceu)}
-.origem{position:absolute!important;right:var(--margem);bottom:22px;color:#f0d9c6;font-size:.95rem}
-@media(max-width:1100px){
-  .exemplo{grid-template-columns:46% 54%;font-size:1rem;text-wrap:balance}.exemplo>:first-child{justify-self:end;max-width:10.5em;font-size:.95rem}
-  .seta{gap:.4em}.seta svg{width:1.4em}
-}
-/* tela em pé ou estreita: cada exemplo vem logo abaixo do seu passo */
+/* a base: os livros de um lado, a mensagem do outro e o caminho da formação até a revisão */
+.base{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,8.8fr);gap:clamp(36px,6vh,72px) clamp(28px,4vw,72px);align-items:end;align-content:center;min-height:100svh;padding:clamp(56px,9vh,104px) var(--margem);background:#11171d;color:var(--papel)}
+.base h2{font-size:clamp(2rem,3.4vw,4rem)}
+.base .dizer p{max-width:32em;margin:18px 0 26px;color:#c3ced8;font-size:clamp(1.05rem,1.25vw,1.4rem);line-height:1.45;text-wrap:pretty}
+.livros,.livros div{display:flex;align-items:flex-end;gap:clamp(12px,1.4vw,24px);min-width:0}
+.livros :is(div,img){flex:var(--forma) 1 0;min-width:0}.livros img{display:block;width:0;height:auto;box-shadow:0 18px 30px -16px #000}
+.base dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #43515e}
+.base dl div{position:relative;padding:18px 16px 0 0}.base dl div::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;background:var(--ceu)}
+.base dt{font-size:clamp(1.15rem,1.2vw,1.7rem);font-weight:700}.base dd{margin:4px 0 0;color:#a9b7c3;font-size:clamp(1rem,1.05vw,1.45rem);line-height:1.35}
 @media(max-aspect-ratio:1/1),(max-width:820px){
-  .processo{display:block;min-height:0;padding:52px 0 0}.processo::before{display:none}
-  .processo header{width:auto;margin-bottom:8px;padding:0 20px}.processo h2{font-size:min(9.8vw,4.6rem);white-space:normal}.processo header p{margin-top:max(8px,2vw);font-size:clamp(1.1rem,2.7vw,1.6rem);text-wrap:balance}
-  .processo li{display:block}.passo{max-width:38em;padding:26px 20px 18px}.passo h3{font-size:min(6.1vw,2.4rem)}.passo p{margin-top:max(7px,1.3vw);font-size:clamp(1.06rem,2.6vw,1.35rem)}
-  .exemplo{grid-template-columns:auto 1fr;align-content:center;min-height:92px;padding:20px;background:var(--loja) 40% 50%/cover;font-size:clamp(1.06rem,2.9vw,1.6rem)}
-  .exemplo>:first-child{justify-self:start;max-width:none;font-size:inherit;text-align:left}
-  .seta{gap:.45em}.seta svg{width:1.5em}
-  .origem{position:static!important;padding:16px 20px 30px;color:inherit;text-wrap:balance}
+  .base{grid-template-columns:minmax(0,1fr);min-height:0}
+  .base dl{grid-template-columns:1fr;border-top:0;border-left:1px solid #43515e}
+  .base dl div{padding:0 0 18px 20px}.base dl div:last-child{padding-bottom:0}.base dl div::before{left:-5px;top:7px}
 }
-@media(max-width:480px){.ligado{grid-template-columns:1fr;row-gap:4px}}
-@media(max-width:380px){.exemplo:not(:has(small)){display:block}.exemplo:not(:has(small))>:first-child{padding-right:0}}
+@media(max-width:600px){.livros{flex-direction:column;align-items:stretch;gap:16px}.livros div{flex:none;gap:16px}}
 
 /* contato: a cidade amanhece depois da chuva */
 .contato{--pe:92px;position:relative;height:calc(100svh - var(--pe));min-height:290px;overflow:hidden;background:#7ae9e6}
@@ -183,5 +162,5 @@ body{background:var(--ceu);color:var(--tinta);font:500 1.125rem/1.5 var(--texto)
 .sem-cena .skills,:root:not(.js) .skills{top:100svh;bottom:auto;height:100svh}
 .sem-cena .ancora,:root:not(.js) .ancora{height:100svh}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* celular estreito: WhatsApp, LinkedIn e Gmail na mesma linha */
-@media(max-width:380px){.convite .acoes{gap:8px}.convite .acoes .botao{padding-inline:12px}}
+/* celular em pé: os quatro contatos em duas linhas de dois */
+@media(max-width:540px){.convite .acoes{display:grid;grid-template-columns:repeat(2,max-content)}.convite .botao{text-align:center}}
